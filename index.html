@@ -34,7 +34,7 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 #dot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:3px solid #fff;outline:2px solid #231a18}
 #acts button[aria-pressed=true]{background:#fff;color:var(--ink)}
 .foe{text-align:right}.who{display:flex;justify-content:space-between;gap:8px;text-shadow:0 2px #231a18}.foe .who{flex-direction:row-reverse}
-.pips span{display:inline-block;width:12px;height:12px;background:#231a18;border:2px solid #fff;margin:0 2px}.pips .on{background:#ffd23f}
+
 #quit{pointer-events:auto;background:#231a18;font-size:15px;padding:0 10px}
 #banner{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:clamp(44px,11vw,110px);line-height:1;font-weight:700;text-shadow:0 5px var(--ink),0 0 18px #231a1888}
 #combo{position:absolute;left:max(16px,3vw);top:86px;font-size:30px;font-weight:700;text-shadow:0 3px var(--ink)}
@@ -45,9 +45,14 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 #acts .cd{position:absolute;inset:auto 0 0;height:0;background:#0009}#acts em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700}
 #go{flex-shrink:0}
 #tools{position:absolute;top:78px;right:max(12px,2vw);display:flex;gap:6px;pointer-events:auto}#tools button{background:#231a18e0;font-size:15px;padding:0 10px}
-#hud:has(#tools:not([hidden])) #combo{top:128px}
+#hud:has(#tools:not([hidden])) #combo{top:134px}
+#swap{position:absolute;top:78px;left:max(12px,2vw);display:flex;gap:5px;pointer-events:auto}#swap button{background:#231a18e0;position:relative;padding:0 11px;display:flex;align-items:center;gap:8px;font-size:17px;touch-action:manipulation}#swap svg{width:26px;height:26px}#s-n{min-width:148px}#swap kbd{font:inherit;font-size:12px;opacity:.75}
+#picker{position:absolute;top:180px;left:max(12px,2vw);display:grid;grid-template-columns:repeat(5,64px);gap:5px;padding:7px;background:#231a18b8;max-height:calc(100% - 196px);overflow:auto;pointer-events:auto}#picker[hidden]{display:none}#picker button{background:#231a18;min-height:0;height:56px;padding:4px 0 0;display:grid;justify-items:center;align-content:center;gap:2px;font-size:12px;line-height:1.1;border:2px solid transparent}#picker svg{width:27px;height:27px}#picker [aria-pressed=true]{color:#fff;border-color:var(--c);background:#4a3a35}
+.touch #picker{top:50%;left:50%;transform:translate(-50%,-50%);grid-template-columns:repeat(6,54px);max-height:94%;z-index:4;background:#231a18f2}.touch #picker button{height:50px}.touch #swap kbd{display:none}
+@media(max-width:760px){#tools button{font-size:13px;padding:0 7px}#swap button{font-size:14px;padding:0 8px}#s-n{min-width:0}}
+@media(max-width:640px){#tools{top:128px;left:max(12px,2vw);right:auto}#hud:has(#tools:not([hidden])) #combo{top:178px}#picker{grid-template-columns:repeat(5,60px)}.touch #picker{grid-template-columns:repeat(5,58px)}}
 #keys{position:absolute;left:50%;top:33%;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;font-size:20px;text-align:center;width:max-content;max-width:88%}
-#acts .wait svg{opacity:.25}#acts .big{background:#8d3f1ee6}#acts kbd{position:absolute;right:3px;top:1px;font:inherit;font-size:13px;line-height:1;opacity:.8}#acts button:has(kbd){padding-top:12px}#acts svg{width:26px;height:26px}
+#acts .wait svg{opacity:.25}#acts .big{background:#8d3f1ee6}#acts kbd{position:absolute;right:3px;top:1px;font:inherit;font-size:13px;line-height:1;opacity:.8}#acts button:has(kbd){padding-top:9px;gap:1px}#acts svg{width:25px;height:25px}
 @media(pointer:coarse){#acts kbd{display:none}#acts button:has(kbd){padding-top:3px}}
 #end{position:absolute;left:50%;top:52%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}#end button{background:#231a18;min-height:56px;font-size:20px;white-space:nowrap}#again{background:var(--red)!important}
 @media(max-width:640px){#maps button{padding:0 8px;font-size:16px}#menu{top:auto;width:100%;height:62%;padding:12px 16px 14px;gap:8px}#opts{gap:9px}h1{font-size:28px}.row{gap:6px}.row b{flex:0 0 86px;font-size:16px;line-height:1.1}#fits i{height:32px}#go{min-height:54px}#els{grid-template-columns:repeat(4,1fr);gap:6px}#els button{padding:6px;font-size:17px;min-height:62px}#els small{font-size:13px}#acts{grid-template-columns:repeat(3,58px);gap:6px}#acts button{height:58px}#stick{width:106px;height:106px}#combo{font-size:24px}}
@@ -76,10 +81,10 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 /* elements, lab and rooms */
 #acts button span{max-width:100%;text-align:center;line-height:.95;font-size:12px}#acts button span.long{font-size:9.5px}
 #els button{grid-template-columns:auto 1fr;align-items:center;gap:10px;min-height:62px;font-size:19px}#els button>svg{width:32px;height:32px}#els button span{display:grid;overflow-wrap:anywhere}#els small{line-height:1.05}#els button[aria-pressed=true]{background:var(--c)!important;color:var(--ink)}#els button[aria-pressed=true] svg{background:var(--ink);outline:5px solid var(--ink)}
-#labgo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#5a3d8f;font-size:19px;min-height:54px;text-align:left}#labgo:hover{background:#7150b0}#labgo span{font-size:15px}#labgo.hot{background:#ffd23f;color:var(--ink)}
+#labgo,#testgo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#5a3d8f;font-size:19px;min-height:54px;text-align:left}#labgo:hover{background:#7150b0}#labgo span,#testgo span{font-size:15px}#testgo{background:#1f6f8b}#testgo:hover{background:#2a8cae}#testgo[hidden]{display:none}#labgo.hot{background:#ffd23f;color:var(--ink)}
 #room{display:grid;gap:8px;background:#ffffff14;padding:12px}#room>b{font-weight:500;font-size:19px}#rin,#rout{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#rin span{display:flex;gap:0;flex:1}#rmake,#rjoin{background:#2f8f63}#rmake:hover,#rjoin:hover{background:#3aab78}#rtype{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:0;padding:0 10px;min-height:44px;width:90px;flex:1;-webkit-user-select:text;user-select:text}#rtype:focus-visible{outline:3px solid #ffd23f}#rout span{flex:1;white-space:nowrap}#rcode{font-size:30px;line-height:1;color:#ffd23f;-webkit-user-select:text;user-select:text}#rmsg{font-size:16px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}#menu #rmsg.bad{color:#ffb3a8}
 #go.dim{background:#6d5a55;cursor:default}
-#gloom{position:fixed;inset:0;background:#05020c;opacity:0;pointer-events:none}
+#gloom{position:fixed;inset:0;background:#05020c;opacity:0;pointer-events:none}#white{position:fixed;inset:0;background:#fffdf0;opacity:0;pointer-events:none;z-index:1}
 #lab{position:fixed;inset:0;margin:auto;width:min(760px,100%);height:min(720px,100%);background:#231a18;padding:20px;overflow-y:auto;z-index:5;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 100vmax #0009}#lab>*{flex-shrink:0}#lab header{display:flex;justify-content:space-between;align-items:center}#lab h2{margin:0;font-size:34px;line-height:1}
 #ltop{display:flex;gap:18px;align-items:center;color:#e9ddd2}.tok{display:flex;align-items:center;gap:8px;background:#ffd23f;color:var(--ink);padding:8px 14px}.tok strong{font-size:34px;line-height:1}#ldots{display:flex;gap:6px;margin-bottom:4px}#ldots i{width:18px;height:18px;border:3px solid #ffd23f}#ldots .on{background:#ffd23f}
 #lmix{display:flex;gap:10px;align-items:center;font-size:28px}#la,#lb{width:104px;height:104px;display:grid;place-items:center;align-content:center;gap:6px;font-size:16px;padding:4px;border:3px dashed #fff8;background:none}#la svg,#lb svg{width:52px;height:52px}#lgo{flex:1;background:var(--red);font-size:22px;min-height:62px;font-weight:700}#lgo:disabled{background:#6d5a55;cursor:default}#lsay{margin:0;font-size:19px;min-height:25px}#lsay.good{color:#ffd23f}
@@ -89,11 +94,12 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 #lag{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);padding:10px 16px;font-size:20px;text-align:center}
 @media(max-width:640px){#els{grid-template-columns:1fr 1fr!important}#els button{min-height:54px;padding:6px 10px;justify-items:start;text-align:left;font-size:18px}#lab{padding:14px;height:100%}#la,#lb{width:82px;height:88px}#la svg,#lb svg{width:38px;height:38px}#lgo{font-size:18px;padding:0 6px}#lnew{flex-direction:column}#lgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}#lgrid button,#lgrid i{height:78px;font-size:14px}}
 </style></head><body>
-<div id="gloom"></div><canvas id="c" tabindex="-1" role="img" aria-label="3D voxel arena with two hooded fighters"></canvas><p id="msg">Raising the island…</p>
+<div id="gloom"></div><div id="white"></div><canvas id="c" tabindex="-1" role="img" aria-label="3D voxel arena with two hooded fighters"></canvas><p id="msg">Raising the island…</p>
 <section id="menu">
 <h1>Elemental arena</h1>
 <div id="opts"><div id="els"></div>
 <button id="labgo"><b>Mixing lab</b><span id="labn"></span></button>
+<button id="testgo"><b>Test room</b><span>Try all 30 elements</span></button>
 <div id="room"><b>Play a friend</b>
 <div id="rin"><button id="rmake">Make a room</button><span><input id="rtype" aria-label="Room code" placeholder="Code" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="rjoin">Join</button></span></div>
 <div id="rout" hidden><span>Room <strong id="rcode"></strong></span><button id="rcopy">Copy link</button><button id="rleave">Leave</button></div>
@@ -101,12 +107,12 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 <div class="row" id="fits"><b>Outfit</b></div>
 <div class="row"><b>Mask</b><button id="m0" aria-pressed="true">Half</button><button id="m1" aria-pressed="false">Full</button></div>
 <div class="row" id="maps"><b>Map</b></div>
-<div class="row" id="mode"><b>Mode</b><button id="d0" aria-pressed="true">Fight bot</button><button id="d1" aria-pressed="false">Dummy</button></div>
 <div class="row" id="foe"><b>Bot element</b><button id="b-r" aria-pressed="true">Random</button><button id="b-e" aria-pressed="false">Earth</button><button id="b-f" aria-pressed="false">Fire</button><button id="b-w" aria-pressed="false">Water</button><button id="b-a" aria-pressed="false">Air</button></div>
 <div class="row" id="lvl"><b>Bot level</b><button id="l0" aria-pressed="false">Easy</button><button id="l1" aria-pressed="true">Normal</button><button id="l2" aria-pressed="false">Hard</button></div>
 <details><summary>How to play</summary><ul>
 <li>WASD to run, space to jump, Q to dash. Jump again in the air for a double jump: it gets you back if you fall off the island. On a phone, put your left thumb anywhere on the left side and the stick appears under it. Drag the empty space on the right to look around.</li>
 <li>Left click punches, hold right click (or F) to block. Blocking wears down the blue bar; grabs and every number 4 power go through it.</li>
+<li>In the test room every element is unlocked. Press R for the next one, E for the one before, or Tab for the whole list. You can swap right in the middle of anything.</li>
 <li>Shift turns shift lock on and off: the mouse steers and he faces where you look.</li>
 <li>Punch four times. The fourth launches the bot: jump right after to follow, then punch four more. The last slams it down.</li></ul></details>
 <details open><summary>Your powers</summary><ul id="tips"></ul></details>
@@ -118,8 +124,8 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 <div id="lmix"><button id="la"></button><b>+</b><button id="lb"></button><button id="lgo">Mix (1 token)</button></div><p id="lsay" role="status"></p>
 <div id="lnew" hidden></div><div id="lgrid"></div></section>
 <div id="hud" hidden>
-<div id="bars"><div><div class="who"><span>You</span><span class="pips" id="w0"><span></span><span></span></span></div><div class="hp"><u id="g0"></u><i id="h0"></i></div><div class="gd"><i id="b0"></i></div></div><button id="quit">Menu</button><div class="foe"><div class="who"><span id="bn">Bot</span><span class="pips" id="w1"><span></span><span></span></span></div><div class="hp"><u id="g1"></u><i id="h1"></i></div><div class="gd"><i id="b1"></i></div></div></div>
-<div id="tools" hidden><button id="t-cd">Cooldowns: Off</button><button id="t-bl">Dummy: Stands</button><button id="t-re">Reset</button></div><div id="combo"></div><div id="dot" hidden></div><div id="keys" hidden>Click the game to use your keyboard</div><div id="banner" role="status"></div>
+<div id="bars"><div><div class="who"><span>You</span></div><div class="hp"><u id="g0"></u><i id="h0"></i></div><div class="gd"><i id="b0"></i></div></div><button id="quit">Menu</button><div class="foe"><div class="who"><span id="bn">Bot</span></div><div class="hp"><u id="g1"></u><i id="h1"></i></div><div class="gd"><i id="b1"></i></div></div></div>
+<div id="swap" hidden><button id="s-p" aria-label="Previous element"></button><button id="s-n" aria-expanded="false"></button><button id="s-x" aria-label="Next element"></button></div><div id="picker" hidden></div><div id="tools" hidden><button id="t-cd">Cooldowns: Off</button><button id="t-bl">Dummy: Stands</button><button id="t-re">Reset</button></div><div id="combo"></div><div id="dot" hidden></div><div id="keys" hidden>Click the game to use your keyboard</div><div id="banner" role="status"></div>
 <div id="zone"></div><div id="stick" role="img" aria-label="Movement stick. Arrow keys or W A S D also work."><div id="knob"></div></div><div id="acts"></div>
 <div id="lag" hidden>Waiting for your friend’s game…</div><div id="end" hidden><p id="prize"></p><button id="tolab" hidden>Mixing lab</button><button id="again">Rematch</button><button id="back">Menu</button></div></div>
 <script src="three.min.js"></script>
@@ -128,5 +134,8 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 <script src="fighter.js"></script>
 <script src="map.js"></script>
 <script src="elements.js"></script>
+<script src="shapes.js"></script>
+<script src="powers2.js"></script>
+<script src="powers.js"></script>
 <script src="game.js"></script>
 </body></html>

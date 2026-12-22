@@ -35,6 +35,12 @@ vec2 cape(vec2 p){float u=clamp((p.x+${HALF}.)/${2*HALF}.,0.,1.)*${NC-1}.,v=clam
 `;
 const restZ=r=>-10.5-9*r/(NR-1),nodeX=c=>-HALF+2*HALF*c/(NC-1),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const HITBOX=[['torso',24,38,16,0,17,0],['head',20,25,22,0,10,0],['armR',11,18,11,-2,-7,0],['armL',11,18,11,2,-7,0],['foreR',9,26,11,0,-13,4],['foreL',9,26,11,0,-13,4],['thighR',12,26,14,0,-12,0],['thighL',12,26,14,0,-12,0],['shinR',10,30,12,0,-13,0],['shinL',10,30,12,0,-13,0]];
+// odd ways of moving that some powers cause: riding, hovering, skating, slipping, running scared
+const LIMBO={sit:f=>({...REST,...both({ax:-1.2,az:.12,e:-.5,h:-1.3,k:1.35,z:.55,f:.3}),tx:.3+.05*Math.sin(f.t*3),hx:-.15,roll:f.roll}),
+  hover:f=>({...REST,...both({ax:-.15,az:.75,e:-.5,h:-.12,k:.35,f:.8}),tx:.12,rx:.1+f.lean,laz:.75+.12*Math.sin(f.t*5),raz:.75-.12*Math.sin(f.t*5),lh:-.12+.12*Math.sin(f.t*4),rh:-.12-.12*Math.sin(f.t*4),roll:f.roll}),
+  skate:f=>{const a=f.t*5,q=Math.sin(a);return{...REST,tx:.5,hx:-.35,hip:0,lax:.5*q,rax:-.5*q,laz:.5,raz:.5,le:-.5,re:-.5,lh:-.5-.35*q,rh:-.5+.35*q,lk:.75,rk:.75,lz:.15+.2*Math.max(0,q),rz:.15+.2*Math.max(0,-q),roll:.12*q}},
+  wobble:f=>{const a=f.t*13,S=Math.sin;return{...REST,rx:-.12+.16*S(a*.6),roll:.22*S(a*.5),tx:.2+.2*S(a*.7),lax:-.6+1.5*S(a),rax:-.6-1.5*S(a),laz:1,raz:1,le:-.4,re:-.4,lh:-.35+.5*S(a*1.1),rh:-.35-.5*S(a*1.1),lk:.6,rk:.6,lz:.3,rz:.3}},
+  panic:f=>{const p=runPose(f.runPh+=.016*15),S=Math.sin;return{...p,tx:-.15,hx:-.35,hy:.3*S(f.t*18),lax:-2.7+.35*S(f.t*24),rax:-2.7-.35*S(f.t*24),laz:.5,raz:.5,le:-.5,re:-.5}}};
 class Fighter{
   constructor(scene){this.g=new THREE.Group();scene.add(this.g);this.yaw=this.lastYaw=0;this.yawV=this.lastV=0;this.t=Math.random()*9;this.runPh=0;this.act=null;this.state='idle';this.st=0;this.cur=pose0();this.from=pose0();this.fade=1;this.fadeT=.16;this.airK=0;this.wind=0;this.sink=0;this.speed=0;this.vy=0;this.flip=1;this.roll=0;this.lean=0;this.squash=0;this.hip=0;this.back=false;this.loose=new Loose();this.onEvent=null;
     this.off=Array.from({length:NC*NR},()=>new THREE.Vector2());this.vel=this.off.map(()=>[0,0]);this.ck=Math.random()*9;
@@ -67,12 +73,13 @@ class Fighter{
   basePose(dt){const s=this.state;
     if(s==='run'){this.runPh+=dt*(4.5+this.speed*.021)*(this.back?-1:1);const p=runPose(this.runPh);p.rx+=this.lean;p.roll=this.roll;p.tz-=this.roll*.4;p.hy+=this.roll*.5;const h=this.hip;p.ry+=h;p.ty-=h*.75;p.hy-=h*.2;return p}
     if(s==='air')return airPose(this.vy,this.t,this.flip);if(s==='launched')return launchedPose(this.st,this.spin);if(s==='down')return{...REST,...BRACE};if(s==='ko')return{...REST,...DOWN};if(s==='block'){const p={...REST,...BLOCK};p.rx+=this.lean*.6;return p}if(s==='held')return HELD;if(s==='win')return WIN(this.t);
+    if(LIMBO[s])return LIMBO[s](this);
     if(s==='stance'){const p=stancePose(this.t);p.rx+=this.lean*.7;p.roll+=this.roll*.5;return p}return idlePose(this.t,false)}
   update(dt){this.t+=dt;this.st+=dt;let p;
     if(this.act){const a=this.act,t0=a.t;a.t+=dt;p=clipPose(a.m,Math.min(a.t,a.m.len));for(const[h,n]of a.m.ev)if(t0<h&&a.t>=h&&this.onEvent&&this.act===a)this.onEvent(n,a.name);if(this.act===a&&a.t>=a.m.len){this.cur=p;this.stop()}}
     if(!this.act){p=this.basePose(dt)}else if(this.act.t===0)p=this.cur;
     if(this.fade<1){this.fade=Math.min(1,this.fade+dt/this.fadeT);p=lerpPose(this.from,p,sm(this.fade))}
-    this.cur=p;const flying=this.state==='air'||this.state==='launched'||this.state==='held';this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
+    this.cur=p;const flying=/^(air|launched|held|sit|hover)$/.test(this.state);this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
     const q=this.loose.add(p,this.act?.5:.75);if(this.squash>.01){const k=this.squash;q.lh-=.75*k;q.rh-=.75*k;q.lk+=1.35*k;q.rk+=1.35*k;q.tx+=.35*k;q.laz+=.4*k;q.raz+=.4*k;this.squash*=Math.exp(-dt*9)}
     this.rig.apply(q,this.airK);this.g.rotation.y=this.yaw;
     let d=this.yaw-this.lastYaw;d=((d+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.lastYaw=this.yaw;if(dt>0){this.yawV+=(clamp(d/dt,-12,12)-this.yawV)*Math.min(1,dt*10);this.stepLoose(dt);const n=Math.max(1,Math.round(dt*200));for(let k=0;k<n;k++)this.stepCape(dt/n)}}
