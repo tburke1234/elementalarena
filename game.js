@@ -1,6 +1,8 @@
+// an old copy of the page (it asks for this file without a ?v= fingerprint): get the new page
+if(typeof document!=='undefined'&&document.currentScript&&!/\?v=/.test(document.currentScript.src)&&!/[?&]r=/.test(location.search))location.replace(location.pathname+'?r='+Date.now()+location.hash);
 {
 const $=i=>document.getElementById(i),cv=$('c'),calm=matchMedia('(prefers-reduced-motion: reduce)').matches,rnd=(a=1)=>(Math.random()*2-1)*a,hyp=Math.hypot;
-let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){$('msg').textContent=self.THREE?'This browser has 3D graphics (WebGL) turned off.':'The 3D library did not load. Reload to try again.'}
+let R;try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){self.noGL=1;$('msg').textContent=self.THREE?'This browser has 3D graphics (WebGL) turned off.':'The 3D library did not load. Reload to try again.'}
 if(R){
 // ---- tuning: everything you would tweak for balance is here
 const RUN=430,JUMP=600,GRAV=1080,ARENA=545;

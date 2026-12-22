@@ -1,3 +1,5 @@
+// an old copy of the page (it asks for this file without a ?v= fingerprint): get the new page
+if(typeof document!=='undefined'&&document.currentScript&&!/\?v=/.test(document.currentScript.src)&&!/[?&]r=/.test(location.search))location.replace(location.pathname+'?r='+Date.now()+location.hash);
 // The 26 mixed elements: what makes them, how they look, and what their four powers are called.
 // Plain data only. What each power does is in powers.js, one piece of code per power, and no two share an idea.
 //   mix = the two elements that make it     pal = seven colours, brightest to darkest

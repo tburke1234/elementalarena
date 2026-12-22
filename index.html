@@ -128,14 +128,19 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 <div id="swap" hidden><button id="s-p" aria-label="Previous element"></button><button id="s-n" aria-expanded="false"></button><button id="s-x" aria-label="Next element"></button></div><div id="picker" hidden></div><div id="tools" hidden><button id="t-cd">Cooldowns: Off</button><button id="t-bl">Dummy: Stands</button><button id="t-re">Reset</button></div><div id="combo"></div><div id="dot" hidden></div><div id="keys" hidden>Click the game to use your keyboard</div><div id="banner" role="status"></div>
 <div id="zone"></div><div id="stick" role="img" aria-label="Movement stick. Arrow keys or W A S D also work."><div id="knob"></div></div><div id="acts"></div>
 <div id="lag" hidden>Waiting for your friend’s game…</div><div id="end" hidden><p id="prize"></p><button id="tolab" hidden>Mixing lab</button><button id="again">Rematch</button><button id="back">Menu</button></div></div>
-<script src="three.min.js"></script>
-<script src="model.js"></script>
-<script src="moves.js"></script>
-<script src="fighter.js"></script>
-<script src="map.js"></script>
-<script src="elements.js"></script>
-<script src="shapes.js"></script>
-<script src="powers2.js"></script>
-<script src="powers.js"></script>
-<script src="game.js"></script>
+<script>
+// if a file is missing, broken or an old copy, fetch fresh copies and start again once
+let oops='';addEventListener('error',e=>{oops=oops||e.message||'a file is missing'},true);
+addEventListener('load',async()=>{if(self.game||self.noGL){if(/[?&]r=/.test(location.search))history.replaceState(null,'',location.pathname+location.hash);return}if(!/[?&]r=/.test(location.search)){try{await Promise.all([...document.scripts].filter(s=>s.src).map(s=>fetch(s.src,{cache:'reload'})))}catch{}location.replace(location.pathname+'?r='+Date.now()+location.hash)}else document.getElementById('msg').textContent='The game could not start ('+oops+'). Close this tab and open it again.'});
+</script>
+<script src="three.min.js?v=7a7802bf"></script>
+<script src="model.js?v=fdbe8a68"></script>
+<script src="moves.js?v=9bac6e88"></script>
+<script src="fighter.js?v=69a21cbb"></script>
+<script src="map.js?v=d0e988e2"></script>
+<script src="elements.js?v=2b6cdacc"></script>
+<script src="shapes.js?v=4ce92f03"></script>
+<script src="powers2.js?v=042752b0"></script>
+<script src="powers.js?v=e361cc92"></script>
+<script src="game.js?v=f51d9963"></script>
 </body></html>
