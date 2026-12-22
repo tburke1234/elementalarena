@@ -23,7 +23,7 @@ const MIXES={
   {n:'Sandworm',t:'A giant worm bursts out, swallows them and spits them out.',cd:45,r:[80,700]}]},
  steam:{name:'Steam',mix:['fire','water'],sub:'Full steam ahead',pal:['#ffffff','#f3f6f8','#dfe7ec','#c6d2da','#aebcc7','#98a7b4','#83929f'],p:[
   {n:'Kettle',t:'Throw a kettle. It hops, whistles, then BOOM.',cd:5,r:[120,420],air:1},
-  {n:'Fog',t:'Fog covers everything. They can’t find you in it.',cd:16,r:[0,900]},
+  {n:'Popcorn',t:'Throw corn all around them. Pop. Pop. POP POP POP!',cd:7,r:[60,480]},
   {n:'Jet Boots',t:'Fly! Steam from your boots burns anyone below.',cd:14,r:[0,300]},
   {n:'Steam Train',t:'Choo choo! A real train runs them over.',cd:45,r:[0,800]}]},
  lightning:{name:'Lightning',mix:['fire','air'],sub:'Too fast',pal:['#ffffff','#fffbd0','#fff06a','#ffd92e','#8fd0ff','#4a8fff','#3056c8'],p:[
@@ -47,7 +47,7 @@ const MIXES={
   {n:'Mirror',t:'A mirror floats in front of you and sends shots back.',cd:13,r:[120,900]},
   {n:'Geode',t:'Two giant rock halves slam shut on them.',cd:45,r:[0,650]}]},
  robot:{name:'Robot',mix:['metal','lightning'],sub:'Beep boop',pal:['#ffffff','#ffd84a','#ff9d1c','#8fa3b8','#5b6d82','#39475a','#1fe0ff'],p:[
-  {n:'Missiles',t:'Four little missiles go up, lock on and dive.',cd:5,r:[120,800]},
+  {n:'Conveyor Belt',t:'The floor carries them to you and throws them off the end.',cd:7,r:[90,520]},
   {n:'Laser Fence',t:'Two towers with lasers between them. Don’t cross.',cd:10,r:[80,480]},
   {n:'Reboot',t:'All your other powers recharge right now.',cd:24,r:[0,900]},
   {n:'Mech Suit',t:'Climb into a giant robot and smash everything.',cd:50,r:[0,420]}]},
@@ -69,7 +69,7 @@ const MIXES={
  magnet:{name:'Magnet',mix:['earth','metal'],sub:'Junkyard boss',pal:['#ffffff','#ffc9c9','#ff6a6a','#e02f3a','#3f6fe8','#2c479f','#46505c'],p:[
   {n:'Scrap Ring',t:'Junk circles you. Press again to shoot it all.',cd:8,r:[60,420]},
   {n:'Junk Ball',t:'Metal flies in from everywhere and squishes them.',cd:9,r:[60,560]},
-  {n:'Push Field',t:'A force field that nobody and nothing can get through.',cd:13,r:[0,200]},
+  {n:'Giant Fridge',t:'They get stuck to it like a magnet. Then it spins!',cd:11,r:[60,520]},
   {n:'Wrecking Ball',t:'A giant wrecking ball swings back and forth.',cd:45,r:[0,600]}]},
  sound:{name:'Sound',mix:['metal','air'],sub:'Turn it up',pal:['#ffffff','#d8fff4','#7df5d8','#2fdcc0','#ff5fa8','#7a4cf0','#3a2a8a'],p:[
   {n:'Music Notes',t:'Notes that dance through the air and follow them.',cd:3.6,r:[120,700],air:1},
@@ -89,7 +89,7 @@ const MIXES={
  gravity:{name:'Gravity',mix:['magnet','earth'],sub:'Up is down',pal:['#ffffff','#e2d4ff','#b69af5','#8462dc','#5b3fb8','#3d2a85','#271b58'],p:[
   {n:'Too Heavy',t:'They weigh a ton. No jumping, and they fall out of the air.',cd:6,r:[0,520]},
   {n:'Mind Grab',t:'Pick them up with your mind and throw them where you look.',cd:9,r:[0,460]},
-  {n:'Moon Boots',t:'Giant moon jumps. You land like a bomb.',cd:15,r:[60,500]},
+  {n:'Seesaw',t:'A giant weight drops on the other end. WHEEE!',cd:10,r:[80,560]},
   {n:'Upside Down',t:'The whole world flips and they fall into the sky.',cd:46,r:[0,900]}]},
  ghost:{name:'Ghost',mix:['shadow','air'],sub:'Spooky tricks',pal:['#ffffff','#e8fff6','#c4f7e4','#98e8d0','#6fcfc0','#4fa9a8','#3c7f88'],p:[
   {n:'Boo!',t:'Scare them so bad they run away.',cd:7,r:[0,210]},
