@@ -61,7 +61,7 @@ class Fighter{
     this.body=new THREE.SkinnedMesh(a,this.mat);this.body.bind(this.rig.skeleton,new THREE.Matrix4());this.g.add(this.body);this.cape=new THREE.Mesh(b,this.capeMat);this.cape.customDepthMaterial=this.capeDepth;this.cape.position.copy(this.proxy.position);this.rig.b.torso.add(this.cape);
     for(const o of[this.body,this.cape]){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}}
   blend(t=.16){this.from={...this.cur};this.from.rx=((this.from.rx+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.fade=0;this.fadeT=t}
-  play(n){this.act={name:n,m:MOVES[n],t:0};this.blend(MOVES[n].fade||.1)}
+  play(n){this.pn=(this.pn||0)+1;this.act={name:n,m:MOVES[n],t:0};this.blend(MOVES[n].fade||.1)}
   stop(){if(this.act){this.act=null;this.blend(.14)}}
   set(s,t=.13){if(this.state!==s){this.state=s;this.st=0;if(!this.act)this.blend(t)}}
   basePose(dt){const s=this.state;

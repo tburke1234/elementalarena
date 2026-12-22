@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Elemental arena</title>
-<meta name="description" content="A 3D voxel fighting game. Pick an element, choose an outfit and mask, then fight a bot on a floating island (shrine, volcano or frozen peak) in best-of-three rounds. Earth has a boulder, spikes, a grab and a giant mountain; fire has fireballs, a flamethrower, a flaming power-up and a giant sun; water has a beam you hold and aim, a bubble trap, a whip and a tsunami; air has wind blades, gusts, a teleport strike and a tornado. There is a training dummy mode, double jumps and punch combos that continue in the air. Blocky third-person look like Minecraft, with blocking, dashing, shift lock, and thumb stick or mouse and keyboard controls.">
+<meta name="description" content="Elemental arena: a blocky 3D fighting game. Play a friend with a room code or fight a bot, win tokens, and mix elements in the lab to find all 30.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
 <style>
@@ -72,11 +72,32 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 @keyframes pop{35%{transform:scale(1.32);box-shadow:0 0 18px 6px #ffeb8cf2}}
 @media(orientation:portrait){.touch #zone{height:52%}.touch #stick{width:calc(40*var(--v));height:calc(40*var(--v))}.touch #acts [data-k=jump]{--x:43;--y:13;--s:20}.touch #acts [data-k=dash]{--x:45.5;--y:31;--s:14}.touch #acts [data-k=block]{--x:11;--y:43;--s:15}.touch #acts [data-k=m1]{--x:29.5;--y:39;--s:16}.touch #acts [data-k=m2]{--x:46;--y:47.5;--s:16}.touch #acts [data-k=m3]{--x:29;--y:57;--s:16}.touch #acts [data-k=m4]{--x:11;--y:61;--s:18}.touch #acts [data-k=lock]{--x:45;--y:64;--s:13}}
 @media(prefers-reduced-motion:reduce){.touch #acts button{animation:none!important}}
+
+/* elements, lab and rooms */
+#acts button span{max-width:100%;text-align:center;line-height:.95;font-size:12px}#acts button span.long{font-size:9.5px}
+#els button{grid-template-columns:auto 1fr;align-items:center;gap:10px;min-height:62px;font-size:19px}#els button>svg{width:32px;height:32px}#els button span{display:grid;overflow-wrap:anywhere}#els small{line-height:1.05}#els button[aria-pressed=true]{background:var(--c)!important;color:var(--ink)}#els button[aria-pressed=true] svg{background:var(--ink);outline:5px solid var(--ink)}
+#labgo{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#5a3d8f;font-size:19px;min-height:54px;text-align:left}#labgo:hover{background:#7150b0}#labgo span{font-size:15px}#labgo.hot{background:#ffd23f;color:var(--ink)}
+#room{display:grid;gap:8px;background:#ffffff14;padding:12px}#room>b{font-weight:500;font-size:19px}#rin,#rout{display:flex;flex-wrap:wrap;gap:8px;align-items:center}#rin span{display:flex;gap:0;flex:1}#rmake,#rjoin{background:#2f8f63}#rmake:hover,#rjoin:hover{background:#3aab78}#rtype{font:inherit;color:var(--ink);background:#fff;border:0;border-radius:0;padding:0 10px;min-height:44px;width:90px;flex:1;-webkit-user-select:text;user-select:text}#rtype:focus-visible{outline:3px solid #ffd23f}#rout span{flex:1;white-space:nowrap}#rcode{font-size:30px;line-height:1;color:#ffd23f;-webkit-user-select:text;user-select:text}#rmsg{font-size:16px;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}#menu #rmsg.bad{color:#ffb3a8}
+#go.dim{background:#6d5a55;cursor:default}
+#gloom{position:fixed;inset:0;background:#05020c;opacity:0;pointer-events:none}
+#lab{position:fixed;inset:0;margin:auto;width:min(760px,100%);height:min(720px,100%);background:#231a18;padding:20px;overflow-y:auto;z-index:5;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 0 100vmax #0009}#lab>*{flex-shrink:0}#lab header{display:flex;justify-content:space-between;align-items:center}#lab h2{margin:0;font-size:34px;line-height:1}
+#ltop{display:flex;gap:18px;align-items:center;color:#e9ddd2}.tok{display:flex;align-items:center;gap:8px;background:#ffd23f;color:var(--ink);padding:8px 14px}.tok strong{font-size:34px;line-height:1}#ldots{display:flex;gap:6px;margin-bottom:4px}#ldots i{width:18px;height:18px;border:3px solid #ffd23f}#ldots .on{background:#ffd23f}
+#lmix{display:flex;gap:10px;align-items:center;font-size:28px}#la,#lb{width:104px;height:104px;display:grid;place-items:center;align-content:center;gap:6px;font-size:16px;padding:4px;border:3px dashed #fff8;background:none}#la svg,#lb svg{width:52px;height:52px}#lgo{flex:1;background:var(--red);font-size:22px;min-height:62px;font-weight:700}#lgo:disabled{background:#6d5a55;cursor:default}#lsay{margin:0;font-size:19px;min-height:25px}#lsay.good{color:#ffd23f}
+#lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}#lgrid button,#lgrid i{height:92px;display:grid;place-items:center;align-content:center;gap:6px;font-size:16px;padding:4px;font-style:normal}#lgrid svg{width:40px;height:40px}#lgrid i{background:#ffffff0d;font-size:30px;color:#ffffff59}#lgrid .fit{background:#ffffff38}#lgrid .no{opacity:.5}#lgrid button[aria-pressed=true]{opacity:1;background:#fff;color:var(--ink)}#lgrid button[aria-pressed=true] svg{background:var(--ink);outline:4px solid var(--ink)}
+#lnew{display:flex;gap:16px;background:var(--c);color:var(--ink);padding:16px;align-items:flex-start}#lnew[hidden]{display:none}#lnew h3{margin:0;font-size:32px;line-height:1}#lnew p{margin:0 0 6px}#lnew ul{margin:0 0 10px;padding:0;list-style:none}#lnew .pop{background:var(--ink);padding:14px;animation:pop .5s}#lnew .pop svg{width:76px;height:76px;display:block}#lnew button{background:var(--ink)}@keyframes pop{0%{transform:scale(.2) rotate(-40deg)}60%{transform:scale(1.25)}}@media(prefers-reduced-motion:reduce){#lnew .pop{animation:none}}
+#end{flex-wrap:wrap}#prize{flex:0 0 100%;margin:0;text-align:center;font-size:22px;text-shadow:0 2px var(--ink)}#prize.good{color:#ffd23f}#prize:empty{display:none}#tolab{background:#ffd23f!important;color:var(--ink)!important}
+#lag{position:absolute;left:50%;top:40%;transform:translateX(-50%);background:var(--ink);padding:10px 16px;font-size:20px;text-align:center}
+@media(max-width:640px){#els{grid-template-columns:1fr 1fr!important}#els button{min-height:54px;padding:6px 10px;justify-items:start;text-align:left;font-size:18px}#lab{padding:14px;height:100%}#la,#lb{width:82px;height:88px}#la svg,#lb svg{width:38px;height:38px}#lgo{font-size:18px;padding:0 6px}#lnew{flex-direction:column}#lgrid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}#lgrid button,#lgrid i{height:78px;font-size:14px}}
 </style></head><body>
-<canvas id="c" tabindex="-1" role="img" aria-label="3D voxel arena with two hooded fighters"></canvas><p id="msg">Raising the island…</p>
+<div id="gloom"></div><canvas id="c" tabindex="-1" role="img" aria-label="3D voxel arena with two hooded fighters"></canvas><p id="msg">Raising the island…</p>
 <section id="menu">
 <h1>Elemental arena</h1>
 <div id="opts"><div id="els"></div>
+<button id="labgo"><b>Mixing lab</b><span id="labn"></span></button>
+<div id="room"><b>Play a friend</b>
+<div id="rin"><button id="rmake">Make a room</button><span><input id="rtype" aria-label="Room code" placeholder="Code" maxlength="12" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="rjoin">Join</button></span></div>
+<div id="rout" hidden><span>Room <strong id="rcode"></strong></span><button id="rcopy">Copy link</button><button id="rleave">Leave</button></div>
+<p id="rmsg" role="status">Make a room, or type your friend’s code.</p></div>
 <div class="row" id="fits"><b>Outfit</b></div>
 <div class="row"><b>Mask</b><button id="m0" aria-pressed="true">Half</button><button id="m1" aria-pressed="false">Full</button></div>
 <div class="row" id="maps"><b>Map</b></div>
@@ -92,15 +113,20 @@ details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4
 <p>Swipe him, his cape or his clothes. Flick to spin him.</p></div>
 <button id="go">Fight</button>
 </section>
+<section id="lab" role="dialog" aria-label="Mixing lab" hidden><header><h2>Mixing lab</h2><button id="lx">Close</button></header>
+<div id="ltop"><div class="tok"><strong id="ltok">0</strong><span>win tokens</span></div><div><div id="ldots"><i></i><i></i><i></i></div><span id="lnext"></span><br><span id="lfound"></span></div></div>
+<div id="lmix"><button id="la"></button><b>+</b><button id="lb"></button><button id="lgo">Mix (1 token)</button></div><p id="lsay" role="status"></p>
+<div id="lnew" hidden></div><div id="lgrid"></div></section>
 <div id="hud" hidden>
 <div id="bars"><div><div class="who"><span>You</span><span class="pips" id="w0"><span></span><span></span></span></div><div class="hp"><u id="g0"></u><i id="h0"></i></div><div class="gd"><i id="b0"></i></div></div><button id="quit">Menu</button><div class="foe"><div class="who"><span id="bn">Bot</span><span class="pips" id="w1"><span></span><span></span></span></div><div class="hp"><u id="g1"></u><i id="h1"></i></div><div class="gd"><i id="b1"></i></div></div></div>
 <div id="tools" hidden><button id="t-cd">Cooldowns: Off</button><button id="t-bl">Dummy: Stands</button><button id="t-re">Reset</button></div><div id="combo"></div><div id="dot" hidden></div><div id="keys" hidden>Click the game to use your keyboard</div><div id="banner" role="status"></div>
 <div id="zone"></div><div id="stick" role="img" aria-label="Movement stick. Arrow keys or W A S D also work."><div id="knob"></div></div><div id="acts"></div>
-<div id="end" hidden><button id="again">Rematch</button><button id="back">Menu</button></div></div>
+<div id="lag" hidden>Waiting for your friend’s game…</div><div id="end" hidden><p id="prize"></p><button id="tolab" hidden>Mixing lab</button><button id="again">Rematch</button><button id="back">Menu</button></div></div>
 <script src="three.min.js"></script>
 <script src="model.js"></script>
 <script src="moves.js"></script>
 <script src="fighter.js"></script>
 <script src="map.js"></script>
+<script src="elements.js"></script>
 <script src="game.js"></script>
 </body></html>
