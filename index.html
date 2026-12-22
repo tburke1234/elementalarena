@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Elemental arena</title>
+<meta name="description" content="A 3D voxel fighting game. Pick an element, choose an outfit and mask, then fight a bot on a floating island (shrine, volcano or frozen peak) in best-of-three rounds. Earth has a boulder, spikes, a grab and a giant mountain; fire has fireballs, a flamethrower, a flaming power-up and a giant sun; water has a beam you hold and aim, a bubble trap, a whip and a tsunami; air has wind blades, gusts, a teleport strike and a tornado. There is a training dummy mode, double jumps and punch combos that continue in the air. Blocky third-person look like Minecraft, with blocking, dashing, shift lock, and thumb stick or mouse and keyboard controls.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&display=swap">
+<style>
+:root{--ink:#231a18;--earth:#d98b3a;--red:#d8322f}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:linear-gradient(#4aa3da,#a9dcee 55%,#fbe3da);color:#fff;font:500 17px/1.3 "Pixelify Sans",ui-monospace,monospace;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{outline:none;position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+button{font:inherit;color:#fff;border:0;background:#ffffff24;min-height:44px;min-width:44px;padding:0 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#ffffff40}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:#fff;color:var(--ink)}
+[hidden]{display:none!important}
+#msg{position:fixed;inset:45% 16px auto;text-align:center;margin:0;color:var(--ink)}
+/* menu */
+#menu{position:fixed;left:0;top:0;bottom:0;width:min(400px,46vw);background:#231a18f2;padding:22px 22px 18px;display:flex;flex-direction:column;gap:14px}#opts{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:14px;scrollbar-color:#fff8 transparent;padding:3px}#opts>*{flex-shrink:0}
+h1{margin:0;font-size:clamp(32px,4.6vw,50px);line-height:.95;font-weight:700}
+#menu p{margin:0;color:#e9ddd2}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row b{flex:0 0 100%;font-weight:500;color:#e9ddd2}
+#els{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#els button{min-height:74px;display:grid;justify-items:start;align-content:center;padding:8px 12px;font-size:21px;line-height:1.1;text-align:left}
+#els small{font-size:14px;opacity:.85}#els button:disabled{opacity:.62;cursor:not-allowed}
+#els button[aria-pressed=true]{background:var(--earth);color:var(--ink)}#els #e-fire[aria-pressed=true]{background:#ff7a2f}#els #e-water[aria-pressed=true]{background:#5cc8ec}#els #e-air[aria-pressed=true]{background:#97e2c6}
+#fits button{padding:0;display:grid;grid-template-columns:1fr 1fr;border:4px solid transparent;overflow:hidden}#fits button[aria-pressed=true]{border-color:#fff}#fits i{height:36px}
+#go{background:var(--red);font-size:26px;min-height:62px;font-weight:700}#go:hover{background:#f0433f}
+details{color:#e9ddd2}summary{cursor:pointer;min-height:32px}details ul{margin:4px 0 0;padding-left:18px}
+/* fight */
+#hud{position:fixed;inset:0;pointer-events:none}
+#bars{position:absolute;top:10px;left:max(12px,2vw);right:max(12px,2vw);display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:start}
+.hp{height:22px;background:#231a18;border:3px solid #231a18;position:relative}.hp i,.hp u{position:absolute;inset:0;transform-origin:left;background:#58c04d}.hp u{background:#fff;transition:transform .5s .25s}.foe .hp i,.foe .hp u{transform-origin:right}
+.gd{height:9px;margin-top:3px;background:#231a18;border:2px solid #231a18;width:62%}.gd i{display:block;height:100%;background:#6fc3ff;transform-origin:left}.foe .gd{margin-left:auto}.foe .gd i{transform-origin:right}
+#dot{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px;border:3px solid #fff;outline:2px solid #231a18}
+#acts button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.foe{text-align:right}.who{display:flex;justify-content:space-between;gap:8px;text-shadow:0 2px #231a18}.foe .who{flex-direction:row-reverse}
+.pips span{display:inline-block;width:12px;height:12px;background:#231a18;border:2px solid #fff;margin:0 2px}.pips .on{background:#ffd23f}
+#quit{pointer-events:auto;background:#231a18;font-size:15px;padding:0 10px}
+#banner{position:absolute;left:0;right:0;top:24%;text-align:center;font-size:clamp(44px,11vw,110px);line-height:1;font-weight:700;text-shadow:0 5px var(--ink),0 0 18px #231a1888}
+#combo{position:absolute;left:max(16px,3vw);top:86px;font-size:30px;font-weight:700;text-shadow:0 3px var(--ink)}
+#stick{pointer-events:auto;position:absolute;left:max(14px,3vw);bottom:20px;width:116px;height:116px;background:#231a1866;border:4px solid #fff9;touch-action:none;display:grid;place-items:center}#knob{width:48px;height:48px;background:#fff;pointer-events:none}
+#acts{position:absolute;right:max(12px,2.4vw);bottom:18px;display:grid;grid-template-columns:repeat(3,62px);gap:7px}
+#acts button{pointer-events:auto;position:relative;height:62px;padding:3px 0 0;background:#231a18e0;font-size:13px;line-height:1;display:grid;justify-items:center;align-content:center;gap:3px;overflow:hidden;touch-action:none}
+#acts button.down{background:#fff;color:var(--ink)}#acts svg{width:30px;height:30px;shape-rendering:crispEdges}
+#acts .cd{position:absolute;inset:auto 0 0;height:0;background:#0009}#acts em{position:absolute;inset:0;display:grid;place-items:center;font-style:normal;font-size:24px;font-weight:700}
+#go{flex-shrink:0}
+#tools{position:absolute;top:78px;right:max(12px,2vw);display:flex;gap:6px;pointer-events:auto}#tools button{background:#231a18e0;font-size:15px;padding:0 10px}
+#hud:has(#tools:not([hidden])) #combo{top:128px}
+#keys{position:absolute;left:50%;top:33%;transform:translateX(-50%);background:#fff;color:var(--ink);padding:10px 16px;font-size:20px;text-align:center;width:max-content;max-width:88%}
+#acts .wait svg{opacity:.25}#acts .big{background:#8d3f1ee6}#acts kbd{position:absolute;right:3px;top:1px;font:inherit;font-size:13px;line-height:1;opacity:.8}#acts button:has(kbd){padding-top:12px}#acts svg{width:26px;height:26px}
+@media(pointer:coarse){#acts kbd{display:none}#acts button:has(kbd){padding-top:3px}}
+#end{position:absolute;left:50%;top:52%;transform:translateX(-50%);display:flex;gap:10px;pointer-events:auto}#end button{background:#231a18;min-height:56px;font-size:20px;white-space:nowrap}#again{background:var(--red)!important}
+@media(max-width:640px){#maps button{padding:0 8px;font-size:16px}#menu{top:auto;width:100%;height:62%;padding:12px 16px 14px;gap:8px}#opts{gap:9px}h1{font-size:28px}.row{gap:6px}.row b{flex:0 0 86px;font-size:16px;line-height:1.1}#fits i{height:32px}#go{min-height:54px}#els{grid-template-columns:repeat(4,1fr);gap:6px}#els button{padding:6px;font-size:17px;min-height:62px}#els small{font-size:13px}#acts{grid-template-columns:repeat(3,58px);gap:6px}#acts button{height:58px}#stick{width:106px;height:106px}#combo{font-size:24px}}
+@media(max-height:480px){#menu{gap:6px}h1{font-size:24px}#go{min-height:46px}#acts button{height:52px}#acts svg{width:22px;height:22px}#banner{top:16%}#stick{width:100px;height:100px}}
+/* touch: a stick that appears under the thumb, and round buttons fanned around PUNCH. Sizes and places are in --v units, measured from the bottom right */
+#zone{display:none}.touch #hud{--v:min(1vmin,4.1px)}
+.touch #zone{display:block;pointer-events:auto;touch-action:none;position:absolute;left:0;bottom:0;width:46%;height:72%}
+.touch #stick{pointer-events:none;left:calc(3*var(--v));bottom:calc(3*var(--v));width:calc(54*var(--v));height:calc(54*var(--v));border-radius:50%;border:2px solid #ffffff61;background:#0a0a1257}
+.touch #knob{width:44%;height:44%;border-radius:50%;background:#ffffff73;border:2px solid #ffffffb3}
+.touch #acts{inset:0;display:block;pointer-events:none}
+.touch #acts button{--ring:#ffffff8c;position:absolute;right:calc((var(--x) - var(--s)/2)*var(--v));bottom:calc((var(--y) - var(--s)/2)*var(--v));width:calc(var(--s)*var(--v));height:calc(var(--s)*var(--v));min-height:0;min-width:0;padding:0;border-radius:50%;border:2px solid var(--ring);box-shadow:0 0 0 1px #00000080;color:#fff;background:conic-gradient(#000000b8 calc(var(--p,0)*360deg),#0c0c169e 0);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;overflow:visible;font-size:max(11px,calc(var(--s)*.17*var(--v)));font-weight:600;line-height:1}
+.touch #acts svg,.touch #acts kbd,.touch #acts .cd,#acts b{display:none}.touch #acts b,.touch #acts em{display:block;position:static;font-size:calc(var(--s)*.34*var(--v));font-weight:700;line-height:1}
+.touch #acts em:empty,.touch #acts .wait b{display:none}.touch #acts em{order:-1;color:#ffe9a8;text-shadow:0 0 4px #000}
+.touch #acts [data-k=punch]{--x:16;--y:17;--s:28;--ring:#ff5a3a;border-width:3px;background:radial-gradient(circle,#ff5a3a61,#0c0c16a8 72%);font-size:calc(5.6*var(--v))}
+.touch #acts [data-k=jump]{--x:47;--y:14;--s:21;--ring:#f2f2fa;background:radial-gradient(circle,#ffffff33,#0c0c16a8 72%);font-size:calc(4.4*var(--v))}
+.touch #acts [data-k=block]{--x:12;--y:46;--s:15;--ring:#6aa8ff}.touch #acts [data-k=dash]{--x:31;--y:41;--s:14;--ring:#b4b8c8}
+.touch #acts [data-k=m1]{--x:48;--y:38;--s:16;--ring:#ff8a3c}.touch #acts [data-k=m2]{--x:65;--y:31;--s:16;--ring:#ff8a3c}.touch #acts [data-k=m3]{--x:68;--y:12;--s:16;--ring:#ff8a3c}
+.touch #acts [data-k=m4]{--x:31;--y:63;--s:18;--ring:#ffd25a}.touch #acts [data-k=lock]{--x:50;--y:57;--s:13;--ring:#ff6f91}
+.touch #acts [data-k=m4]:not(.wait){animation:glow .9s infinite alternate}.touch #acts button[aria-pressed=true]{background:#ff6f91}
+.touch #acts button.down{transform:scale(.93);filter:brightness(1.4)}.touch #acts button.pop{animation:pop .42s ease-out}
+@keyframes glow{from{box-shadow:0 0 0 1px #0008,0 0 6px 1px #ffd25a80}to{box-shadow:0 0 0 1px #0008,0 0 16px 4px #ffd25ae6}}
+@keyframes pop{35%{transform:scale(1.32);box-shadow:0 0 18px 6px #ffeb8cf2}}
+@media(orientation:portrait){.touch #zone{height:52%}.touch #stick{width:calc(40*var(--v));height:calc(40*var(--v))}.touch #acts [data-k=jump]{--x:43;--y:13;--s:20}.touch #acts [data-k=dash]{--x:45.5;--y:31;--s:14}.touch #acts [data-k=block]{--x:11;--y:43;--s:15}.touch #acts [data-k=m1]{--x:29.5;--y:39;--s:16}.touch #acts [data-k=m2]{--x:46;--y:47.5;--s:16}.touch #acts [data-k=m3]{--x:29;--y:57;--s:16}.touch #acts [data-k=m4]{--x:11;--y:61;--s:18}.touch #acts [data-k=lock]{--x:45;--y:64;--s:13}}
+@media(prefers-reduced-motion:reduce){.touch #acts button{animation:none!important}}
+</style></head><body>
+<canvas id="c" tabindex="-1" role="img" aria-label="3D voxel arena with two hooded fighters"></canvas><p id="msg">Raising the island…</p>
+<section id="menu">
+<h1>Elemental arena</h1>
+<div id="opts"><div id="els"></div>
+<div class="row" id="fits"><b>Outfit</b></div>
+<div class="row"><b>Mask</b><button id="m0" aria-pressed="true">Half</button><button id="m1" aria-pressed="false">Full</button></div>
+<div class="row" id="maps"><b>Map</b></div>
+<div class="row" id="mode"><b>Mode</b><button id="d0" aria-pressed="true">Fight bot</button><button id="d1" aria-pressed="false">Dummy</button></div>
+<div class="row" id="foe"><b>Bot element</b><button id="b-r" aria-pressed="true">Random</button><button id="b-e" aria-pressed="false">Earth</button><button id="b-f" aria-pressed="false">Fire</button><button id="b-w" aria-pressed="false">Water</button><button id="b-a" aria-pressed="false">Air</button></div>
+<div class="row" id="lvl"><b>Bot level</b><button id="l0" aria-pressed="false">Easy</button><button id="l1" aria-pressed="true">Normal</button><button id="l2" aria-pressed="false">Hard</button></div>
+<details><summary>How to play</summary><ul>
+<li>WASD to run, space to jump, Q to dash. Jump again in the air for a double jump: it gets you back if you fall off the island. On a phone, put your left thumb anywhere on the left side and the stick appears under it. Drag the empty space on the right to look around.</li>
+<li>Left click punches, hold right click (or F) to block. Blocking wears down the blue bar; grabs and every number 4 power go through it.</li>
+<li>Shift turns shift lock on and off: the mouse steers and he faces where you look.</li>
+<li>Punch four times. The fourth launches the bot: jump right after to follow, then punch four more. The last slams it down.</li></ul></details>
+<details open><summary>Your powers</summary><ul id="tips"></ul></details>
+<p>Swipe him, his cape or his clothes. Flick to spin him.</p></div>
+<button id="go">Fight</button>
+</section>
+<div id="hud" hidden>
+<div id="bars"><div><div class="who"><span>You</span><span class="pips" id="w0"><span></span><span></span></span></div><div class="hp"><u id="g0"></u><i id="h0"></i></div><div class="gd"><i id="b0"></i></div></div><button id="quit">Menu</button><div class="foe"><div class="who"><span id="bn">Bot</span><span class="pips" id="w1"><span></span><span></span></span></div><div class="hp"><u id="g1"></u><i id="h1"></i></div><div class="gd"><i id="b1"></i></div></div></div>
+<div id="tools" hidden><button id="t-cd">Cooldowns: Off</button><button id="t-bl">Dummy: Stands</button><button id="t-re">Reset</button></div><div id="combo"></div><div id="dot" hidden></div><div id="keys" hidden>Click the game to use your keyboard</div><div id="banner" role="status"></div>
+<div id="zone"></div><div id="stick" role="img" aria-label="Movement stick. Arrow keys or W A S D also work."><div id="knob"></div></div><div id="acts"></div>
+<div id="end" hidden><button id="again">Rematch</button><button id="back">Menu</button></div></div>
+<script src="three.min.js"></script>
+<script src="model.js"></script>
+<script src="moves.js"></script>
+<script src="fighter.js"></script>
+<script src="map.js"></script>
+<script src="game.js"></script>
+</body></html>

@@ -1,0 +1,6 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Elemental arena</title>
+<script>
+// a link like /elementalarena/1 opens the game with room code 1
+var p=location.pathname.split('/').filter(Boolean),onPages=/github\.io$/.test(location.hostname),base=onPages?'/'+p.shift()+'/':'/';
+location.replace(base+(p.length?'#'+p[0].replace(/[^A-Za-z0-9]/g,'').slice(0,12):''));
+</script></head><body><p>Opening Elemental arena…</p></body></html>
