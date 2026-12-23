@@ -42,6 +42,7 @@ const LIMBO={swim:f=>{const S=Math.sin,a=f.t*7;return{...REST,rx:1.12,tx:.08,hx:
   skate:f=>{const a=f.t*5,q=Math.sin(a);return{...REST,tx:.5,hx:-.35,hip:0,lax:.5*q,rax:-.5*q,laz:.5,raz:.5,le:-.5,re:-.5,lh:-.5-.35*q,rh:-.5+.35*q,lk:.75,rk:.75,lz:.15+.2*Math.max(0,q),rz:.15+.2*Math.max(0,-q),roll:.12*q}},
   wobble:f=>{const a=f.t*13,S=Math.sin;return{...REST,rx:-.12+.16*S(a*.6),roll:.22*S(a*.5),tx:.2+.2*S(a*.7),lax:-.6+1.5*S(a),rax:-.6-1.5*S(a),laz:1,raz:1,le:-.4,re:-.4,lh:-.35+.5*S(a*1.1),rh:-.35-.5*S(a*1.1),lk:.6,rk:.6,lz:.3,rz:.3}},
   panic:f=>{const p=runPose(f.runPh+=.016*15),S=Math.sin;return{...p,tx:-.15,hx:-.35,hy:.3*S(f.t*18),lax:-2.7+.35*S(f.t*24),rax:-2.7-.35*S(f.t*24),laz:.5,raz:.5,le:-.5,re:-.5}}};
+const UP=new THREE.Vector3(0,1,0),QY=new THREE.Quaternion(); // tilt: which way the top of the body points while something is holding it
 class Fighter{
   constructor(scene){this.g=new THREE.Group();scene.add(this.g);this.yaw=this.lastYaw=0;this.yawV=this.lastV=0;this.t=Math.random()*9;this.runPh=0;this.act=null;this.state='idle';this.st=0;this.cur=pose0();this.from=pose0();this.fade=1;this.fadeT=.16;this.airK=0;this.wind=0;this.sink=0;this.speed=0;this.vy=0;this.flip=1;this.roll=0;this.lean=0;this.squash=0;this.hip=0;this.back=false;this.loose=new Loose();this.onEvent=null;
     this.off=Array.from({length:NC*NR},()=>new THREE.Vector2());this.vel=this.off.map(()=>[0,0]);this.ck=Math.random()*9;
@@ -65,7 +66,8 @@ class Fighter{
   look(outfit,mask){const m=HERO[mask]||(HERO[mask]=buildHero(!!mask)),pal={...SKIN,...(outfit.n?outfit:OUTFITS[outfit])},cols=m.names.map(n=>n?lin(pal[n]):null),wrap=m.names.map(n=>n==='cape'||n==='trim'||n==='metal');
     const[a,b]=meshVoxels(m,[-OX,W-OX,-OY,H-OY,-OZ,D-OZ],1,cols,{skin:true,wrap});
     if(this.body){this.body.geometry.dispose();this.cape.geometry.dispose();this.body.geometry=a;this.cape.geometry=b;return}
-    this.body=new THREE.SkinnedMesh(a,this.mat);this.body.bind(this.rig.skeleton,new THREE.Matrix4());this.g.add(this.body);this.cape=new THREE.Mesh(b,this.capeMat);this.cape.customDepthMaterial=this.capeDepth;this.cape.position.copy(this.proxy.position);this.rig.b.torso.add(this.cape);
+    this.wear(a,b)}
+  wear(a,b){this.body=new THREE.SkinnedMesh(a,this.mat);this.body.bind(this.rig.skeleton,new THREE.Matrix4());this.g.add(this.body);this.cape=new THREE.Mesh(b,this.capeMat);this.cape.customDepthMaterial=this.capeDepth;this.cape.position.copy(this.proxy.position);this.rig.b.torso.add(this.cape);
     for(const o of[this.body,this.cape]){o.castShadow=o.receiveShadow=true;o.frustumCulled=false}}
   blend(t=.16){this.from={...this.cur};this.from.rx=((this.from.rx+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.fade=0;this.fadeT=t}
   play(n){this.pn=(this.pn||0)+1;this.act={name:n,m:MOVES[n],t:0};this.blend(MOVES[n].fade||.1)}
@@ -82,7 +84,7 @@ class Fighter{
     if(this.fade<1){this.fade=Math.min(1,this.fade+dt/this.fadeT);p=lerpPose(this.from,p,sm(this.fade))}
     this.cur=p;const flying=/^(air|launched|held|sit|hover|swim)$/.test(this.state);this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
     const q=this.loose.add(p,this.act?.5:.75);if(this.squash>.01){const k=this.squash;q.lh-=.75*k;q.rh-=.75*k;q.lk+=1.35*k;q.rk+=1.35*k;q.tx+=.35*k;q.laz+=.4*k;q.raz+=.4*k;this.squash*=Math.exp(-dt*9)}
-    if(this.mech)this.heavy(q,dt);this.rig.apply(q,this.airK);this.g.rotation.y=this.yaw;
+    if(this.mech)this.heavy(q,dt);if(this.scy||this.sk>.01)this.reaper(q,dt);this.rig.apply(q,this.airK);if(this.tilt){this.g.quaternion.setFromUnitVectors(UP,this.tilt).multiply(QY.setFromAxisAngle(UP,this.yaw));this.tilt=null}else this.g.rotation.set(0,this.yaw,0);
     let d=this.yaw-this.lastYaw;d=((d+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.lastYaw=this.yaw;if(dt>0){this.yawV+=(clamp(d/dt,-12,12)-this.yawV)*Math.min(1,dt*10);this.stepLoose(dt);const n=Math.max(1,Math.round(dt*200));for(let k=0;k<n;k++)this.stepCape(dt/n)}}
   // everything a mech does looks heavy: arms hang wide, legs apart, punches go down at people
   heavy(q,dt){const a=this.act,s=this.state,free=!a&&/^(stance|run|idle|air)$/.test(s);this.hv=(this.hv||0)+((free?1:0)-(this.hv||0))*Math.min(1,dt*9);const k=this.hv,b=Math.sin(this.t*2.2),run=s==='run',to=(n,v,w=1)=>{q[n]+=(v-q[n])*k*w};
@@ -90,6 +92,8 @@ class Fighter{
     if(run){to('lax',q.lax*.55-.12);to('rax',q.rax*.55-.12);to('le',-.6);to('re',-.55);to('tx',.24);to('rx',.08);to('lh',q.lh*.8);to('rh',q.rh*.8)}
     else{to('lax',-.3+.03*b);to('rax',-.18-.03*b);to('le',-.62);to('re',-.5);to('tx',.12+.02*b);to('ty',-.06);to('hx',-.02);to('hy',.05);to('lh',-.3,.8);to('lk',.42,.8);to('rh',.1,.8);to('rk',.36,.8)}
     to('laz',.3);to('raz',.3);to('lz',.13);to('rz',.13)}
+  // walking around with a scythe: the right hand carries it upright, the left stays low
+  reaper(q,dt){const s=this.state,on=this.scy&&!this.act&&/^(stance|run|idle|air|block)$/.test(s);this.sk=(this.sk||0)+((on?1:0)-(this.sk||0))*Math.min(1,dt*14);const k=this.sk,run=s==='run',to=(n,v)=>{q[n]+=(v-q[n])*k};to('rax',run?-.35+q.rax*.12:-.42+.03*Math.sin(this.t*2.4));to('re',-1.2);to('raz',.3);to('ray',.1);if(!run){to('lax',-.35);to('le',-1);to('laz',.28);to('ty',-.28);to('hy',.26)}}
   stepCape(h){this.ck+=h;const{off,vel}=this,clock=this.ck,yw=clamp(this.yawV,-8,8),fall=Math.min(120,Math.max(0,-this.sink)),b=this.rig.b,lean=Math.sin(b.root.rotation.x+b.torso.rotation.x),acc=[];
     for(let r=1;r<NR;r++)for(let c=0;c<NC;c++){const i=r*NC+c,o=off[i],v=vel[i],t=r/(NR-1),up=off[i-NC],dn=r<NR-1?off[i+NC]:null,L=c?off[i-1]:null,Rr=c<NC-1?off[i+1]:null;
       const f=k=>{let a=-(11-5*t)*o[k];if(dn)a+=210*(dn[k]-2*o[k]+up[k]);else a+=150*(up[k]*(NR/(NR-1))-o[k]);if(L)a+=45*(L[k]-o[k]);if(Rr)a+=45*(Rr[k]-o[k]);return a};

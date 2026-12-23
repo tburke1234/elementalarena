@@ -82,10 +82,10 @@ const MIXES={
   {n:'Light Dash',t:'Turn into light and shoot forward. Hit them and they are stunned.',cd:7,r:[90,440],air:1},
   {n:'Sky Beams',t:'A ring of beams falls from the sky, spins and closes in. Slip out between them!',cd:46,r:[0,900]}]},
  shadow:{name:'Shadow',mix:['steam','earth'],sub:'In the dark',pal:['#cdb6ff','#8d6be0','#5a3fa8','#3a2878','#261a52','#171034','#0c081c'],p:[
-  {n:'Clones',t:'Three shadow copies of you run in and punch.',cd:6,r:[80,480]},
-  {n:'Shadow Link',t:'Your shadows are tied together. When you get hurt, so do they.',cd:14,r:[0,400]},
-  {n:'Scythe',t:'Reap them toward you and steal their health.',cd:8,r:[0,180]},
-  {n:'Dark Hand',t:'A giant hand grabs them and slams them left and right.',cd:45,r:[0,600]}]},
+  {n:'Shadow Clone',t:'A see-through copy of you. It runs around by itself, and does every punch and move you do.',cd:17,r:[0,700]},
+  {n:'Shadow Link',t:'Chain them up. They get slow, then the chain blows up. Block the boom!',cd:12,r:[0,520]},
+  {n:'Scythe',t:'Pull out a real scythe. Punch for slash, slash, spin, DASH.',cd:16,r:[0,420]},
+  {n:'Dark Hand',t:'A giant hand grabs them and plays with them like a toy.',cd:48,r:[0,700]}]},
  gravity:{name:'Gravity',mix:['magnet','earth'],sub:'Up is down',pal:['#ffffff','#e2d4ff','#b69af5','#8462dc','#5b3fb8','#3d2a85','#271b58'],p:[
   {n:'Too Heavy',t:'They weigh a ton. No jumping, and they fall out of the air.',cd:6,r:[0,520]},
   {n:'Mind Grab',t:'Pick them up with your mind and throw them where you look.',cd:9,r:[0,460]},

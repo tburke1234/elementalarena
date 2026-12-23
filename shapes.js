@@ -1,5 +1,7 @@
 // Every voxel model the mixed elements use. The front of a model points toward +z.
 // name:[radius, height (in blocks), block size, sits on the ground?, look (0 solid, 1 glowing, 2 see-through), colour of block x,y,z (0 = empty), own colours?]
+// the scythe: a bent shaft, a wrapped grip, an eye where the blade starts, and a long blade with a bright edge
+const RPR=(x,y,z,h)=>{const X=Math.abs(x),b=Math.round(Math.sin(y*.15)*1.3);if(y>34&&y<39&&X<2&&Math.abs(z-b)<2)return X>0&&y>35&&y<38&&Math.abs(z-b)<1?1:X>0?3:7;if(X<1&&Math.abs(z-b)<1.1&&(z-b===0||y>33||y<2||y>8&&y<15))return y<2||y>39?3:y>8&&y<15?(y%2?6:4):y%7===0?7:5;if(X>0)return 0;const o=Math.hypot(z-0,y-21),q=Math.hypot(z+4.6,(y-17.4)*1.04);if(z>0&&o<16.8&&q>15.9&&y>17)return o>15.8?1:o>14.6?2:y<30&&q<16.9?2:(z*3+y)%7===0?4:3;return z<-1&&z>-6&&y>34&&y<39+z*.4&&y>33-z*.4?(z<-4?1:3):0};
 const makeShapes=noise=>{const H=Math.hypot,A=Math.abs,F=Math.floor,E=(x,y,z,a,b,c)=>H(x/a,y/b,z/c)<1,I=(v,a,b)=>v>=a&&v<=b;
 return{
 // ---- lava, nature, sand
@@ -101,9 +103,17 @@ speaker:[6,21,6,1,0,(x,y,z)=>{if(A(x)>6||A(z)>5)return 0;if(z===5){const a=H(x,y
 disco:[7,15,6,0,1,(x,y,z,h)=>{const d=H(x,y-7,z);return d<7.3&&d>5?1+(h(x,y,z)*6|0):0},['#ffffff','#ff5fa8','#ffe04a','#5fd8f0','#7df5d8','#b98cff','#ff9d2e']],
 wing:[9,16,3.6,0,1,(x,y,z)=>{if(z!==0||x<-8)return 0;const X=x+9,top=9+X*.42,bot=8-X*.1-((X%4)*1.1)-(X>8?(X-8)*-.5:3);return y<top&&y>bot-2?(y>top-2?1:X%4===0?4:2):0}],
 // ---- shadow, gravity, ghost
+reaper:[17,42,3.7,0,0,(x,y,z,h)=>RPR(x,y,z,h),['#ffffff','#dcb8ff','#a86cf5','#6a3fc0','#5b3a2a','#3b2a5c','#140c26']],
+reaperS:[17,42,3.7,0,2,(x,y,z,h)=>RPR(x,y,z,h),['#ffffff','#dcb8ff','#a86cf5','#6a3fc0','#5b3a2a','#3b2a5c','#140c26']],
+reap:[23,1,7.4,0,1,(x,y,z)=>{const d=H(x,z),a=A(Math.atan2(x,z));if(a>1.3)return 0;const w=7.5*(1-(a/1.3)**1.7);return d<22.6&&d>22.6-w?(d>21.2?1:d>19.4?2:d>17.4?3:4):0}],
+chain:[3,7,4,0,0,(x,y,z)=>{if(A(z)>0)return 0;const d=Math.max(A(x)/2.4,A(y-3)/3.4);return d<=1&&(A(x)>1||A(y-3)>2)?(y>4?2:x<0?3:4):0}],
+swirl:[15,1,9.5,1,1,(x,y,z,h)=>{const d=H(x,z),a=Math.atan2(z,x),v=Math.sin(a*3+d*.62)+(h(x,1,z)-.5)*.5;return d<14.6?(d<3.4?7:d>13.4?(h(x,2,z)<.5?2:3):v>.75?3:v>.25?4:v>-.4?6:7):0}],
+hPalm:[7,12,8,1,0,(x,y,z,h)=>{const X=A(x),w=4.4+y*.17,e=H(x/3.7,(y-6)/2.5);if(X>w||z>2)return 0;if(X>w-1&&(z<-1||z>1))return 0;if(z<-2)return e<1.5&&e>=1?4:y>8&&A(((x+9)%3)-1)<1&&z>-4?5:0;if(z<-1&&e<1)return 0;const v=A(Math.sin(x*.9+y*.6)+Math.sin(y*.85-x*.5));return v<.2?(v<.1?2:3):X>w-1||y<1?4:h(x,y,z)<.3?6:5},['#ffffff','#ecd6ff','#c896ff','#9c68f2','#7446d2','#5432a6','#0b0616']],
+hEye:[4,5,8,0,1,(x,y,z)=>{const e=H(x/3.6,(y-2)/2.4);return z===0&&e<1?(A(x)<1?7:H(x,y-2)<2.3?2:1):0},['#ffffff','#ecd6ff','#c896ff','#9c68f2','#7446d2','#5432a6','#0b0616']],
+hSeg:[2,6,7.6,1,0,(x,y,z,h)=>{const X=A(x),Z=A(z);if(X>1&&Z>1)return 0;if((X>1||Z>1)&&y>1&&y<4)return X>1&&h(x,y,z)<.5?5:0;return y<2?(z<-1?3:4):z<0&&X<1?3:h(x,y,z)<.3?6:5},['#ffffff','#ecd6ff','#c896ff','#9c68f2','#7446d2','#5432a6','#0b0616']],
+hClaw:[2,9,7,1,0,(x,y,z,h)=>{const r=y<3?1.9:1.7-(y-3)*.27,c=y>3?(y-3)*.42:0,d=H(x,z-c);return d<Math.max(.6,r)?(y>5?1:y>2?2:y<1?3:h(x,y,z)<.3?6:5):0},['#ffffff','#ecd6ff','#c896ff','#9c68f2','#7446d2','#5432a6','#0b0616']],
+hArm:[5,6,8,0,0,(x,y,z,h)=>{const d=H(x,z),a=Math.atan2(z,x),v=A(Math.sin(a*2+y*.7)+Math.sin(a*3-y*.5));return d<4.3+(h(x,y,z)-.5)*1.1?(v<.22?3:h(x,y>>1,z)<.35?6:5):0},['#ffffff','#dcb8ff','#b478ff','#7d48dc','#4c2e9e','#30206c','#0b0616']],
 shade:[6,26,4.6,1,0,(x,y,z,h)=>{const X=A(x);if(E(x,y-22,z,3.4,3.8,3.4))return z>2&&X===1&&y===22?1:6;if(y<10)return I(X,1,3)&&A(z)<2?7:0;if(y<19)return X<4&&A(z)<3||X<6&&A(z)<2&&y>11?(h(x,y,z)<.2?5:6):0;return 0}],
-scythe:[17,40,5,0,0,(x,y,z)=>{if(A(z)>0)return 0;if(A(x-14)<1&&y<38)return y%9===0?2:5;const d=H(x-16,(y-22)*1.0),q=H(x-17,y-18);return y>24&&x<16&&d<16.6&&q>16?(d>15.6?1:2):0},['#efe6ff','#b69aff','#8d6be0','#5a3fa8','#4a2f22','#261a52','#171034']],
-dhand:[13,34,9,0,0,(x,y,z,h)=>{if(y<8)return H(x*.9,z)<4.4?(h(x,y,z)<.2?4:6):0;if(y<19)return A(x)<7&&A(z)<3?(h(x,y,z)<.15?3:5):0;if(x>5&&I(y,14,23)&&I(x,6,11)&&A(x-6-(y-14)*.5)<2&&A(z-1)<2)return 4;const b=(y-19)*(y-19)*.04,f=((x+6)%4);return A(x)<7&&f<3&&y<33-A(x)*.55&&A(z-b)<2?(y>29-A(x)*.5?1:5):0}],
 gface:[11,21,8,0,2,(x,y,z,h)=>{const X=A(x),d=H(x,Math.max(0,y-10)*1.05,z*1.4);if(d>10.6||y<5&&(x+20)%5>=y||z<-1)return 0;if(z>3){if(E(X-4,y-13,0,2.2,2.8,1))return 7;if(E(x,y-6,0,3.4,3.4,1))return 7}return y>16?1:h(x,y,z)<.3?3:2}],
 ship:[19,40,9,0,2,(x,y,z,h)=>{const X=A(x),w=z>8?5.4-(z-8)*.5:z<-14?4:5.6;if(y<11){if(X<=w-(10-y)*.35&&z>-18+(10-y)*.3&&z<19-(10-y)*.6)return y===8?1:y===5&&X>3&&(z+18)%6===0?7:h(x,y,z>>1)<.25?6:5;return 0}if(z<-10&&y<16&&X<=4&&(X===4||z===-17||z===-11))return 5;if(X<1&&(z===7||z===-6)&&y<38)return 6;for(const c of[7,-6]){const t=y-14;if(I(t,0,8)||I(t,10,18)){const k=t>9?t-10:t,W=t>9?6:8,b=Math.round(2.4*Math.sin((k+.5)/9*3.14));if(X<=W&&z===c+1+b)return(x*7+y*3)%23===0?7:c===7&&t>1&&t<8&&H(x,(t-4.5))<2.2?7:1}}return y>35&&z>6&&z<13&&X<1&&y<39?7:0}],
 domino:[5,17,5,1,0,(x,y,z,h)=>A(x)<5&&A(z)<2?(A(x)===4||y===0||y===16?5:y===8?6:A(z)===1&&(y<8?(x===-2||x===2)&&(y===2||y===5||y===6)||x===0&&y===4:x===-2&&y===14||x===2&&y===10||x===0&&y===12)?1:h(x,y,z)<.5?3:4):0],
