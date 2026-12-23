@@ -13,8 +13,8 @@ const MIXES={
   {n:'Floor Is Lava',t:'The whole map turns to lava! Only the stone islands are safe.',cd:45,r:[0,900]}]},
  nature:{name:'Nature',mix:['earth','water'],sub:'Plants that fight',pal:['#f4ffd0','#cdf07a','#8fd64a','#55b03a','#35832f','#6e4a2c','#4a3020'],p:[
   {n:'Chomper',t:'Plant a flytrap. It bites anyone who walks too close.',cd:7,r:[40,300]},
-  {n:'Vine Swing',t:'Swing on a vine like Tarzan and kick them.',cd:6,r:[150,480],air:1},
-  {n:'Apple Tree',t:'Grow a tree. Pick up the apples to heal.',cd:18,r:[0,900],heal:1},
+  {n:'Vine Swing',t:'Swing way across the map on a vine and kick them on the way.',cd:7,r:[120,760],air:1},
+  {n:'Grabby Vine',t:'A vine dives in and out of the ground, grabs them and drags them back to you.',cd:9,r:[80,640]},
   {n:'Tree Giant',t:'A tree wakes up, walks over and stomps them.',cd:44,r:[80,700]}]},
  sand:{name:'Sand',mix:['earth','air'],sub:'Things in the desert',pal:['#fff6dc','#fbe3a8','#efc774','#d9a54e','#b98338','#8f622a','#6b4a22'],p:[
   {n:'Camel Kick',t:'A camel shows up, turns around, and KICKS them.',cd:5,r:[60,600]},
