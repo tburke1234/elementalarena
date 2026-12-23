@@ -44,13 +44,13 @@ const MIXES={
  crystal:{name:'Crystal',mix:['earth','ice'],sub:'Shiny and sharp',pal:['#ffffff','#fbe0ff','#f0a8ff','#d777f5','#ad4fe0','#7f38b8','#57288a'],p:[
   {n:'Dominoes',t:'Each one is bigger than the last. The bigger the one that lands on them, the more it hurts.',cd:4,r:[50,640]},
   {n:'Crystal Cage',t:'Crystals grow around them. Touching the walls hurts.',cd:11,r:[40,520]},
-  {n:'Mirror',t:'A mirror floats in front of you and sends shots back.',cd:13,r:[120,900]},
+  {n:'Mirror Maze',t:'Mirrors trap them, and you are in every one. They have to punch a mirror to get out.',cd:13,r:[0,520]},
   {n:'Geode',t:'Two giant rock halves slam shut on them.',cd:45,r:[0,650]}]},
  robot:{name:'Robot',mix:['metal','lightning'],sub:'Beep boop',pal:['#ffffff','#ffd84a','#ff9d1c','#8fa3b8','#5b6d82','#39475a','#1fe0ff'],p:[
   {n:'Conveyor Belt',t:'The floor carries them to you and throws them off the end.',cd:7,r:[90,520]},
   {n:'Laser Fence',t:'Two towers with lasers between them. Don’t cross.',cd:10,r:[80,480]},
   {n:'Reboot',t:'All your other powers recharge right now.',cd:24,r:[0,900]},
-  {n:'Mech Suit',t:'Climb into a giant robot and smash everything.',cd:50,r:[0,420]}]},
+  {n:'Mech Suit',t:'A giant mech builds itself around you. Your moves turn into Laser Eyes, Rocket Stomp, Missiles and Mega Laser.',cd:50,r:[0,520]}]},
  ocean:{name:'Ocean',mix:['water','sand'],sub:'Sea animals',pal:['#ffffff','#c9fff2','#7df0e0','#2fc4c4','#1f8fb0','#1d5f96','#163a6b'],p:[
   {n:'Fish Slap',t:'Slap them silly with a big wet fish.',cd:3,r:[0,90]},
   {n:'Jellyfish',t:'Jellyfish float around and sting whoever bumps them.',cd:11,r:[60,480]},

@@ -71,7 +71,7 @@ class Fighter{
   stop(){if(this.act){this.act=null;this.blend(.14)}}
   set(s,t=.13){if(this.state!==s){this.state=s;this.st=0;if(!this.act)this.blend(t)}}
   basePose(dt){const s=this.state;
-    if(s==='run'){this.runPh+=dt*(4.5+this.speed*.021)*(this.back?-1:1);const p=runPose(this.runPh);p.rx+=this.lean;p.roll=this.roll;p.tz-=this.roll*.4;p.hy+=this.roll*.5;const h=this.hip;p.ry+=h;p.ty-=h*.75;p.hy-=h*.2;return p}
+    if(s==='run'){this.runPh+=dt*(4.5+this.speed*.021)*(this.back?-1:1)*(this.mech?.56:1);const p=runPose(this.runPh);p.rx+=this.lean;p.roll=this.roll;p.tz-=this.roll*.4;p.hy+=this.roll*.5;const h=this.hip;p.ry+=h;p.ty-=h*.75;p.hy-=h*.2;return p}
     if(s==='air')return airPose(this.vy,this.t,this.flip);if(s==='launched')return launchedPose(this.st,this.spin);if(s==='down')return{...REST,...BRACE};if(s==='ko')return{...REST,...DOWN};if(s==='block'){const p={...REST,...BLOCK};p.rx+=this.lean*.6;return p}if(s==='held')return HELD;if(s==='win')return WIN(this.t);
     if(LIMBO[s])return LIMBO[s](this);
     if(s==='stance'){const p=stancePose(this.t);p.rx+=this.lean*.7;p.roll+=this.roll*.5;return p}return idlePose(this.t,false)}
@@ -81,8 +81,14 @@ class Fighter{
     if(this.fade<1){this.fade=Math.min(1,this.fade+dt/this.fadeT);p=lerpPose(this.from,p,sm(this.fade))}
     this.cur=p;const flying=/^(air|launched|held|sit|hover)$/.test(this.state);this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
     const q=this.loose.add(p,this.act?.5:.75);if(this.squash>.01){const k=this.squash;q.lh-=.75*k;q.rh-=.75*k;q.lk+=1.35*k;q.rk+=1.35*k;q.tx+=.35*k;q.laz+=.4*k;q.raz+=.4*k;this.squash*=Math.exp(-dt*9)}
-    this.rig.apply(q,this.airK);this.g.rotation.y=this.yaw;
+    if(this.mech)this.heavy(q,dt);this.rig.apply(q,this.airK);this.g.rotation.y=this.yaw;
     let d=this.yaw-this.lastYaw;d=((d+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.lastYaw=this.yaw;if(dt>0){this.yawV+=(clamp(d/dt,-12,12)-this.yawV)*Math.min(1,dt*10);this.stepLoose(dt);const n=Math.max(1,Math.round(dt*200));for(let k=0;k<n;k++)this.stepCape(dt/n)}}
+  // everything a mech does looks heavy: arms hang wide, legs apart, punches go down at people
+  heavy(q,dt){const a=this.act,s=this.state,free=!a&&/^(stance|run|idle|air)$/.test(s);this.hv=(this.hv||0)+((free?1:0)-(this.hv||0))*Math.min(1,dt*9);const k=this.hv,b=Math.sin(this.t*2.2),run=s==='run',to=(n,v,w=1)=>{q[n]+=(v-q[n])*k*w};
+    if(a&&/^p[1-4]$/.test(a.name)){q.lax*=.72;q.rax*=.72;q.tx+=.24}
+    if(run){to('lax',q.lax*.55-.12);to('rax',q.rax*.55-.12);to('le',-.6);to('re',-.55);to('tx',.24);to('rx',.08);to('lh',q.lh*.8);to('rh',q.rh*.8)}
+    else{to('lax',-.3+.03*b);to('rax',-.18-.03*b);to('le',-.62);to('re',-.5);to('tx',.12+.02*b);to('ty',-.06);to('hx',-.02);to('hy',.05);to('lh',-.3,.8);to('lk',.42,.8);to('rh',.1,.8);to('rk',.36,.8)}
+    to('laz',.3);to('raz',.3);to('lz',.13);to('rz',.13)}
   stepCape(h){this.ck+=h;const{off,vel}=this,clock=this.ck,yw=clamp(this.yawV,-8,8),fall=Math.min(120,Math.max(0,-this.sink)),b=this.rig.b,lean=Math.sin(b.root.rotation.x+b.torso.rotation.x),acc=[];
     for(let r=1;r<NR;r++)for(let c=0;c<NC;c++){const i=r*NC+c,o=off[i],v=vel[i],t=r/(NR-1),up=off[i-NC],dn=r<NR-1?off[i+NC]:null,L=c?off[i-1]:null,Rr=c<NC-1?off[i+1]:null;
       const f=k=>{let a=-(11-5*t)*o[k];if(dn)a+=210*(dn[k]-2*o[k]+up[k]);else a+=150*(up[k]*(NR/(NR-1))-o[k]);if(L)a+=45*(L[k]-o[k]);if(Rr)a+=45*(Rr[k]-o[k]);return a};

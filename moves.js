@@ -128,7 +128,9 @@ class Rig{
   constructor(parent){this.b={};this.list=BONES.map(n=>{const o=new THREE.Bone();o.name=n;this.b[n]=o;return o});
     for(const n of BONES){const p=PIV[n];if(!p){parent.add(this.b[n]);continue}const q=PARENT[n],c=q?PIV[q]:[0,-LEG,0];(q?this.b[q]:parent).add(this.b[n]);this.b[n].position.set(p[0]-c[0],p[1]-c[1],p[2]-c[2])}
     for(const n of['armR','armL'])this.b[n].rotation.order='YXZ';parent.updateMatrixWorld(true);this.skeleton=new THREE.Skeleton(this.list);
-    this.home=this.b.root.position.clone()}
+    this.home=this.b.root.position.clone();this.px={};for(const n of['armR','armL','thighR','thighL'])this.px[n]=this.b[n].position.x}
+  // wide shoulders and hips for the mech
+  fit(k){for(const n in this.px){const x=this.px[n];this.b[n].position.x=x+Math.sign(x)*k*(n[0]==='a'?23:7)}}
   apply(p,air=0){const b=this.b,R=(n,x,y=0,z=0)=>b[n].rotation.set(x,y,z);
     R('root',p.rx,p.ry,p.roll);R('torso',p.tx,p.ty,p.tz);R('head',p.hx,p.hy,p.hz);R('armL',p.lax,-p.lay,p.laz);R('armR',p.rax,p.ray,-p.raz);R('foreL',p.le);R('foreR',p.re);
     let reach=0;this.legZ=[]; // plant the lowest foot on the ground, whatever the pose
