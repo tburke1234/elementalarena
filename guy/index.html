@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>The real guy</title>
+<link rel="preload" href="guy.bin?9bced01e" as="fetch" crossorigin>
+<style>
+html,body{margin:0;height:100%;background:#2b2e35;overflow:hidden;color:#fff;font:600 16px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}canvas:active{cursor:grabbing}
+#wait{position:fixed;inset:0;display:grid;place-items:center;margin:0;pointer-events:none}
+#back{position:fixed;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));color:#fff;text-decoration:none;padding:12px 4px}#back:hover{text-decoration:underline}
+nav{position:fixed;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));display:flex;justify-content:center;gap:8px;padding:0 10px;pointer-events:none}
+nav button{pointer-events:auto;font:inherit;color:#fff;background:#14161bcc;border:0;border-radius:10px;min-height:48px;padding:0 20px;cursor:pointer;touch-action:manipulation}
+nav button:hover{background:#2a2e37}nav button[aria-pressed=true]{background:#d6a03a;color:#17130a}#face{margin-left:12px}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:520px){nav{gap:6px}nav button{flex:1;padding:0 4px;font-size:15px}#face{margin-left:4px}}
+</style></head><body>
+<canvas id="c" aria-label="A realistic 3D guy in a hoodie and red cape. Drag to spin him."></canvas><p id="wait">Getting him ready…</p>
+<a id="back" href="../">Back to the game</a>
+<nav aria-label="Moves"><button data-m="stand" aria-pressed="true">Stand</button><button data-m="walk" aria-pressed="false">Walk</button><button data-m="run" aria-pressed="false">Run</button><button data-m="punch" aria-pressed="false">Punch</button><button id="face" aria-pressed="false">Face</button></nav>
+<script src="../three.min.js?v=7a7802bf"></script><script src="guy.js?9bced01e"></script></body></html>
