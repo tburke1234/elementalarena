@@ -17,10 +17,10 @@ const MIXES={
   {n:'Grabby Vine',t:'A vine dives in and out of the ground, grabs them and drags them back to you.',cd:9,r:[80,640]},
   {n:'Tree Giant',t:'A tree wakes up, walks over and stomps them.',cd:44,r:[80,700]}]},
  sand:{name:'Sand',mix:['earth','air'],sub:'Things in the desert',pal:['#fff6dc','#fbe3a8','#efc774','#d9a54e','#b98338','#8f622a','#6b4a22'],p:[
-  {n:'Camel Kick',t:'A camel shows up, turns around, and KICKS them.',cd:5,r:[60,600]},
+  {n:'Sand Tornado',t:'It wobbles back and forth, sucks them up and spits them out.',cd:7,r:[60,560]},
   {n:'Burrow',t:'Dive under the sand, dig to them and pop out punching.',cd:8,r:[120,480]},
-  {n:'Quicksand',t:'They sink up to their waist and get stuck.',cd:10,r:[60,480]},
-  {n:'Sandworm',t:'A giant worm bursts out, swallows them and spits them out.',cd:45,r:[80,700]}]},
+  {n:'Quicksand',t:'A huge pit. They slowly sink, and they have to jump to get out.',cd:12,r:[0,620]},
+  {n:'Sandworm',t:'A giant worm grabs them, drags them in and out of the ground, then drops them from way up.',cd:46,r:[0,700]}]},
  steam:{name:'Steam',mix:['fire','water'],sub:'Full steam ahead',pal:['#ffffff','#f3f6f8','#dfe7ec','#c6d2da','#aebcc7','#98a7b4','#83929f'],p:[
   {n:'Kettle',t:'Throw a kettle. It hops, whistles, then BOOM.',cd:5,r:[120,420],air:1},
   {n:'Popcorn',t:'Throw corn all around them. Pop. Pop. POP POP POP!',cd:7,r:[60,480]},
