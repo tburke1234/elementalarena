@@ -42,7 +42,7 @@ const MIXES={
   {n:'Steel Ball',t:'Curl up into a steel ball and roll right over them.',cd:13,r:[60,700]},
   {n:'Giant Sword',t:'Swing a sword as long as the map. Jump it or get hit.',cd:44,r:[0,480]}]},
  crystal:{name:'Crystal',mix:['earth','ice'],sub:'Shiny and sharp',pal:['#ffffff','#fbe0ff','#f0a8ff','#d777f5','#ad4fe0','#7f38b8','#57288a'],p:[
-  {n:'Dominoes',t:'Tip one over. Then the next, then the next… CRASH.',cd:4,r:[50,560]},
+  {n:'Dominoes',t:'Each one is bigger than the last. The bigger the one that lands on them, the more it hurts.',cd:4,r:[50,640]},
   {n:'Crystal Cage',t:'Crystals grow around them. Touching the walls hurts.',cd:11,r:[40,520]},
   {n:'Mirror',t:'A mirror floats in front of you and sends shots back.',cd:13,r:[120,900]},
   {n:'Geode',t:'Two giant rock halves slam shut on them.',cd:45,r:[0,650]}]},
