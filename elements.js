@@ -9,7 +9,7 @@ const MIXES={
  lava:{name:'Lava',mix:['earth','fire'],sub:'The floor is lava',pal:['#fff3b8','#ffd23f','#ff9a1c','#f0561a','#b32c12','#5a2018','#2c1816'],p:[
   {n:'Magma Fist',t:'Your arm turns into a giant lava fist that stretches way out.',cd:4,r:[60,270]},
   {n:'Hot Feet',t:'Everywhere you walk catches fire behind you.',cd:12,r:[60,500]},
-  {n:'Rock Shell',t:'Turn to stone. If they hit you, the shell blows up in their face.',cd:10,r:[0,130]},
+  {n:'Volcano',t:'A volcano pops up where you look and spits lava and rocks. Dodge!',cd:14,r:[0,600]},
   {n:'Floor Is Lava',t:'The whole map turns to lava! Only the stone islands are safe.',cd:45,r:[0,900]}]},
  nature:{name:'Nature',mix:['earth','water'],sub:'Plants that fight',pal:['#f4ffd0','#cdf07a','#8fd64a','#55b03a','#35832f','#6e4a2c','#4a3020'],p:[
   {n:'Chomper',t:'Plant a flytrap. It bites anyone who walks too close.',cd:7,r:[40,300]},

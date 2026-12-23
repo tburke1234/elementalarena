@@ -48,6 +48,9 @@ const back=(r,s,o)=>{r.e=o;const f=foe(o),sp=hyp(s.v.x,s.v.z)*1.15||600,a=angTo(
 const shotAt=(r,sp,y=76,side=0,lead=.35)=>{const e=r.e,o=foe(e),p=new THREE.Vector3(e.pos.x+r.fx*50+r.fz*side,e.pos.y+y,e.pos.z+r.fz*50-r.fx*side),on=onAim(e),D=Math.max(40,flat(p,o.pos)),T=D/sp;return{p,T,on,v:new THREE.Vector3(on?(o.pos.x+o.v.x*T*lead-p.x)/T:r.fx*sp,on?clamp((o.pos.y+52-p.y)/T,-520,420):e.air?-150:-12,on?(o.pos.z+o.v.z*T*lead-p.z)/T:r.fz*sp)}};
 const lob=(r,T,y=80)=>{const e=r.e,p=new THREE.Vector3(e.pos.x+r.fx*45,e.pos.y+y,e.pos.z+r.fz*45);return{p,v:new THREE.Vector3((r.x-p.x)/T,(10-p.y+.5*900*T*T)/T,(r.q-p.z)/T)}};
 const face=(m,v)=>m.lookAt(m.position.x+v.x,m.position.y+v.y,m.position.z+v.z);
+// the spot on the floor somebody is looking at: [x, z, direction]. Looking at the other fighter, or close to them, means right under them
+const lookSpot=(e,o)=>{const l=K.look(e),d=flat(e.pos,o.pos),to=angTo(e.pos,o.pos);let a=to,q=d;if(K.human(e)){a=l[1];q=320;if(l[0]){q=600;if(l[6]<-.02){const t=(l[3]-e.pos.y)/-l[6],x=l[2]+l[5]*t-e.pos.x,z=l[4]+l[7]*t-e.pos.z;if(x*S(a)+z*C(a)>0){a=Math.atan2(x,z);q=hyp(x,z)}else q=0}}if(abs(wrap(to-a))<(l[0]?.22:.45)&&q>d-140){a=to;q=d}}
+ q=clamp(q,K.human(e)?120:0,600);while(q>0&&!gnd(e.pos.x+S(a)*q,e.pos.z+C(a)*q))q-=20;return[e.pos.x+S(a)*q,e.pos.z+C(a)*q,a]};
 const outside=(x,z)=>hyp(x,z)>RAD+60;
 // ---- the poses the animations are made of
 const Q={S:STANCE,
@@ -104,8 +107,20 @@ X.lava=[
  {c:[.6,[.25],'0 S  .16 knee  .26 stomp!  .6 S'],buff:{time:6.5,speed:1.2},go(r,e){r.buff();r.T=[];r.puff(e.pos.x,8,e.pos.z,1.4)},
   st(r,dt,e,o){const p=e.pos,L=r.T,l=L[L.length-1];if(r.on()&&!e.air&&(!l||hyp(l[0]-p.x,l[1]-p.z)>24))L.push([p.x,p.z,r.t]);while(L.length&&r.t-L[0][2]>3.6)L.shift();r.acc=(r.acc||0)+dt*L.length*9;while(r.acc>1&&L.length){r.acc--;const q=L[rand()*L.length|0];flame(q[0]+rnd(16),4,q[1]+rnd(16),rnd(8),50+rand()*60,rnd(8),10+rand()*9,.45,90,r.pal)}
    r.n-=dt;if(r.n<=0&&o.pos.y<26&&o.inv<=0&&L.some(q=>hyp(q[0]-o.pos.x,q[1]-o.pos.z)<34)){r.n=.25;sap(o,2.6,{burn:1},r.el)}return r.t>1&&!r.on()&&!L.length}},
- {c:[1.7,[.12],'0 S  .13 cross!  1.5 cross  1.7 S',{cancel:1.6}],d:'',buff:{time:1.5,counter:1},go(r,e){r.buff();r.k=r.m('crust',e.pos.x,e.pos.y-4,e.pos.z,1.3);if(own())e.S.root=1.5;rubble(e.pos.x,e.pos.y,e.pos.z,16,170,6)},
-  st(r,dt,e){const p=e.pos;r.k.position.set(p.x,p.y-4,p.z);r.k.scale.setScalar(1.3*Math.min(1,.5+r.t*4));if(e.S.pop>0){r.k.visible=false;r.bang(p.x,p.z,180,1.6);if(r.near(210,190,p.x,p.z))r.hit(15,{up:560,k:460,from:[p.x,p.z],fx:{burn:2}});return true}if(r.t>.2&&!r.on()){chunks(p.x,p.y+30,p.z,20,170,7,r.pal);return true}}},
+ {c:[1,[.35],'0 S  .2 kneel  .36 up!  .75 up  1 S'],d:'run',go(r,e,o){const[x,z,a]=lookSpot(e,o);r.vx=r.x=x;r.vz=r.q=z;r.r=130;if(own())e.f.yaw=a;r.V=r.m('volc',x,-200,z,1);r.G=r.m('volcL',x,-200,z,1.03);r.L=[];r.c=0;jolt(7)},
+  st(r,dt,e,o){const U=.55,N=18,g=.3,E=U+N*g+1.6,vx=r.vx,vz=r.vz,k=sm(r.t/U)*(1-sm((r.t-E)/.5)),kick=Math.exp(-(r.t-(r.last||0))*9),sh=r.t<U?3:2.2*kick;
+   for(const m of[r.V,r.G])m.position.set(vx+rnd(sh),-136*(1-k),vz+rnd(sh));r.V.scale.set(1+.05*kick,1-.05*kick,1+.05*kick);r.G.scale.set(1.03+.05*kick,1.03-.05*kick,1.03+.05*kick);
+   if(r.t<U){dust(vx+rnd(90),0,vz+rnd(90),2,160);jolt(4)}else if(r.t<E){for(let i=0;i<2;i++)flame(vx+rnd(22),124,vz+rnd(22),rnd(50),150+rand()*160,rnd(50),12+rand()*12,.55,60,r.pal);if(rand()<.35)flame(vx+rnd(20),150,vz+rnd(20),rnd(40),130,rnd(40),22,1.1,40,PAL('metal'));lightAt(vx,150,vz,2.2)}
+   if(r.t>.3&&!r.up){r.up=1;rubble(vx,0,vz,30,420,10);dust(vx,0,vz,24,380);if(r.near(125,130,vx,vz))r.hit(7,{up:430,k:360,from:[vx,vz],fx:{burn:.8}})}
+   if(own()&&k>.5)for(const w of[e,o]){const p=w.pos,dx=p.x-vx,dz=p.z-vz,d=hyp(dx,dz)||1,R=94-p.y*.44;if(p.y<130&&d<R&&!w.heldBy&&!(w.S.held>0)){const q=Math.min(R-d,600*dt);p.x+=dx/d*q;p.z+=dz/d*q}}
+   while(r.n<N&&r.t>U+.2+r.n*g){const a=r.R()*6.283,q=130+r.R()*300,j1=r.RR(74),j2=r.RR(74),T=.95+r.R()*.25,rock=r.n%3===1,wild=r.n%4===3;let x=wild?vx+S(a)*q:o.pos.x+o.v.x*.5+j1,z=wild?vz+C(a)*q:o.pos.z+o.v.z*.5+j2;const h=hyp(x,z);if(h>RAD){x*=RAD/h;z*=RAD/h}
+     r.L.push({x,z,T,rock,t:0,w:a,k:r.mark(rock?58:52,x,z),m:r.m(rock?'rock':'cball',vx,130,vz,rock?1.9:2.3)});r.x=x;r.q=z;r.n++;r.last=r.t;blaze(vx,130,vz,16,300,13,r.pal,120);chunks(vx,120,vz,3,220,6,r.pal);jolt(3)}
+   r.c-=dt;for(const l of r.L){if(l.gone)continue;l.t+=dt;const u=l.t/l.T;
+     if(u<1){const x=vx+(l.x-vx)*u,z=vz+(l.z-vz)*u,y=130*(1-u)+450*l.T*l.T*u*(1-u)*1.5+6;l.m.position.set(x,y,z);l.m.rotation.set(l.w+r.t*7,l.w,r.t*5);r.aim(l.k,u,l.x,l.z);flame(x,y+(l.rock?20:10),z,rnd(24),30,rnd(24),l.rock?9:15,.4,0,l.rock?PAL('metal'):r.pal);continue}
+     if(!l.d){l.d=1;l.m.visible=l.k.visible=false;if(l.rock){rubble(l.x,0,l.z,10,260,8);dust(l.x,0,l.z,10,240);jolt(5);if(r.near(66,95,l.x,l.z))r.hit(4,{k:190,up:240,from:[l.x,l.z],w:.6});l.gone=1;continue}
+       blaze(l.x,14,l.z,22,240,12,r.pal,80);jolt(2.5);l.m=r.m('splat',l.x,1,l.z,.2,l.w);if(r.near(58,95,l.x,l.z))r.hit(2.3,{k:50,from:[l.x,l.z],w:.5,fx:{burn:.5}})}
+     const v=l.t-l.T;l.m.scale.set(sm(v/.12)*(1-sm((v-1.5)/.4))+.01,1,sm(v/.12)*(1-sm((v-1.5)/.4))+.01);if(rand()<.25)flame(l.x+rnd(34),8,l.z+rnd(34),0,70,0,9,.4,60,r.pal);if(v>1.9){l.gone=1;l.m.visible=false}else if(v<1.5&&r.c<=0&&o.pos.y<14&&o.inv<=0&&!o.heldBy&&hyp(o.pos.x-l.x,o.pos.z-l.z)<48){r.c=.3;sap(o,1,{burn:.3},r.el)}}
+   return r.t>E+.55}},
  {c:[1.5,[.35],'0 S  .22 knee  .36 stomp!  .7 kneel  1.2 kneel  1.5 S'],d:'safe',far:60,go(r){r.fl=r.m('lavaF',0,-90,0);const w=r.R()*6.283,k=190+r.R()*70;r.I=[[r.x+S(w)*k,r.q+C(w)*k]];for(let i=0;i<7;i++){const a=i/7*6.283+r.R(),q=170+r.R()*380;r.I.push([S(a)*q,C(a)*q])}r.M=r.I.map(([x,z])=>r.m('isle',x,-60,z,1,r.R()*6));r.n=0;jolt(8)},
   safe(r,p){return r.I.slice().sort((a,b)=>hyp(a[0]-p.x,a[1]-p.z)-hyp(b[0]-p.x,b[1]-p.z))[0]},
   st(r,dt,e,o){const T=6.6,k=sm((r.t-.9)/.35)*(1-sm((r.t-T+.5)/.5));r.fl.position.y=-46+k*(9+1.2*S(r.t*3));r.fl.rotation.y=.12*S(r.t*.4);r.M.forEach((m,i)=>m.position.y=-58+sm((r.t-i*.05)/.4)*(1-sm((r.t-T+.3)/.4))*20);if(r.t<.9)jolt(2+r.t*3);if(k<.6)return r.t>T+.2;

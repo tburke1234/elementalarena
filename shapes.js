@@ -5,7 +5,9 @@ return{
 // ---- lava, nature, sand
 fist:[6,12,9,0,1,(x,y,z,h)=>{if(z<-2)return H(x,y-5)<3.6?(h(x,y,z)<.25?2:5):0;if(z<3)return A(x)<5&&I(y,1,9)?(h(x,y,z)<.22?1:3):0;if(z<7&&A(x)<6&&I(y,3,9))return(x+5)%3===2?6:z>5?2:3;return z<6&&I(x,-5,2)&&I(y,0,2)?2:0}],
 isle:[11,6,8,1,0,(x,y,z,h)=>{const d=H(x,z)+h(x>>1,1,z>>1)*1.6;return d<10.6-(5-y)*.5?(y===5?(h(x,2,z)<.2?2:1):y===0?4:3):0},['#b9aea2','#988c80','#766a60','#ff9a1c','#554b45','#554b45','#554b45']],
-crust:[4,15,6,1,0,(x,y,z,h)=>{const d=H(x,z),q=4.4-A(y-7)*.12;return d<q&&d>q-1.3?(h(x>>1,y>>1,z>>1)<.3?3:h(x,y,z)<.4?6:7):0}],
+volc:[14,16,8,1,0,(x,y,z,h)=>{const c=H(x,z),d=c+(h(x>>1,y>>1,z>>1)-.5)*1.5,w=13.4-y*.62;if(y>12&&c<2.7||d>w)return 0;return Math.cos((Math.atan2(z,x)+Math.sin(y*.6)*.16)*5)>.84&&d>w-1.8&&y>1?(y>10?2:y>5?3:4):y>13?5:h(x,y,z)<.12?5:h(x>>1,y,z>>1)<.5?6:7}],
+volcL:[14,16,8,1,1,(x,y,z,h)=>{const c=H(x,z),d=c+(h(x>>1,y>>1,z>>1)-.5)*1.5,w=13.4-y*.62;if(y===13&&c<2.9)return h(x,y,z)<.4?1:2;if(y>12&&c<2.7||d>w)return 0;return Math.cos((Math.atan2(z,x)+Math.sin(y*.6)*.16)*5)>.84&&d>w-1.8&&y>1?(y>10?2:y>5?3:4):0}],
+splat:[7,1,7,1,1,(x,y,z,h)=>{const d=H(x,z)+h(x>>1,3,z>>1)*2;return d<7?(d<3?2:d<5?3:4):0}],
 chompT:[5,5,6,0,0,(x,y,z,h)=>{if(z>=-4&&E(x,y-1,z,5.4,4,5.4))return y===0?(z>3||A(x)>3?1:3):h(x,y,z)<.2?2:4;return 0},['#ffffff','#cdf07a','#ff5d8f','#55b03a','#35832f','#6e4a2c','#4a3020']],
 chompB:[5,5,6,0,0,(x,y,z,h)=>{if(E(x,y-4,z,5.4,4,5.4))return y===4?(z>3||A(x)>3?1:3):h(x,y,z)<.2?2:4;return 0},['#ffffff','#cdf07a','#ff5d8f','#55b03a','#35832f','#6e4a2c','#4a3020']],
 leafpot:[6,3,6,1,0,(x,y,z)=>{const a=Math.atan2(z,x);return H(x,z)<(Math.sin(a*6)>0?6:3.2)-y*1.5?(y?3:4):0}],
