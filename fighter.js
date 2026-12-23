@@ -36,7 +36,8 @@ vec2 cape(vec2 p){float u=clamp((p.x+${HALF}.)/${2*HALF}.,0.,1.)*${NC-1}.,v=clam
 const restZ=r=>-10.5-9*r/(NR-1),nodeX=c=>-HALF+2*HALF*c/(NC-1),clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const HITBOX=[['torso',24,38,16,0,17,0],['head',20,25,22,0,10,0],['armR',11,18,11,-2,-7,0],['armL',11,18,11,2,-7,0],['foreR',9,26,11,0,-13,4],['foreL',9,26,11,0,-13,4],['thighR',12,26,14,0,-12,0],['thighL',12,26,14,0,-12,0],['shinR',10,30,12,0,-13,0],['shinL',10,30,12,0,-13,0]];
 // odd ways of moving that some powers cause: riding, hovering, skating, slipping, running scared
-const LIMBO={sit:f=>({...REST,...both({ax:-1.2,az:.12,e:-.5,h:-1.3,k:1.35,z:.55,f:.3}),tx:.3+.05*Math.sin(f.t*3),hx:-.15,roll:f.roll}),
+const LIMBO={swim:f=>{const S=Math.sin,a=f.t*7;return{...REST,rx:1.12,tx:.08,hx:-.8,lax:-1.55-1.35*S(a),rax:-1.55+1.35*S(a),laz:.3,raz:.3,le:-.45,re:-.45,lh:.12+.4*S(a*2),rh:.12-.4*S(a*2),lk:.3,rk:.3,lf:1,rf:1,y:16+3*S(a),roll:f.roll+.1*S(a),ry:.12*S(a)}},
+ sit:f=>({...REST,...both({ax:-1.2,az:.12,e:-.5,h:-1.3,k:1.35,z:.55,f:.3}),tx:.3+.05*Math.sin(f.t*3),hx:-.15,roll:f.roll}),
   hover:f=>({...REST,...both({ax:-.15,az:.75,e:-.5,h:-.12,k:.35,f:.8}),tx:.12,rx:.1+f.lean,laz:.75+.12*Math.sin(f.t*5),raz:.75-.12*Math.sin(f.t*5),lh:-.12+.12*Math.sin(f.t*4),rh:-.12-.12*Math.sin(f.t*4),roll:f.roll}),
   skate:f=>{const a=f.t*5,q=Math.sin(a);return{...REST,tx:.5,hx:-.35,hip:0,lax:.5*q,rax:-.5*q,laz:.5,raz:.5,le:-.5,re:-.5,lh:-.5-.35*q,rh:-.5+.35*q,lk:.75,rk:.75,lz:.15+.2*Math.max(0,q),rz:.15+.2*Math.max(0,-q),roll:.12*q}},
   wobble:f=>{const a=f.t*13,S=Math.sin;return{...REST,rx:-.12+.16*S(a*.6),roll:.22*S(a*.5),tx:.2+.2*S(a*.7),lax:-.6+1.5*S(a),rax:-.6-1.5*S(a),laz:1,raz:1,le:-.4,re:-.4,lh:-.35+.5*S(a*1.1),rh:-.35-.5*S(a*1.1),lk:.6,rk:.6,lz:.3,rz:.3}},
@@ -79,7 +80,7 @@ class Fighter{
     if(this.act){const a=this.act,t0=a.t;a.t+=dt;p=clipPose(a.m,Math.min(a.t,a.m.len));for(const[h,n]of a.m.ev)if(t0<h&&a.t>=h&&this.onEvent&&this.act===a)this.onEvent(n,a.name);if(this.act===a&&a.t>=a.m.len){this.cur=p;this.stop()}}
     if(!this.act){p=this.basePose(dt)}else if(this.act.t===0)p=this.cur;
     if(this.fade<1){this.fade=Math.min(1,this.fade+dt/this.fadeT);p=lerpPose(this.from,p,sm(this.fade))}
-    this.cur=p;const flying=/^(air|launched|held|sit|hover)$/.test(this.state);this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
+    this.cur=p;const flying=/^(air|launched|held|sit|hover|swim)$/.test(this.state);this.airK+=((flying?1:0)-this.airK)*Math.min(1,dt*22);
     const q=this.loose.add(p,this.act?.5:.75);if(this.squash>.01){const k=this.squash;q.lh-=.75*k;q.rh-=.75*k;q.lk+=1.35*k;q.rk+=1.35*k;q.tx+=.35*k;q.laz+=.4*k;q.raz+=.4*k;this.squash*=Math.exp(-dt*9)}
     if(this.mech)this.heavy(q,dt);this.rig.apply(q,this.airK);this.g.rotation.y=this.yaw;
     let d=this.yaw-this.lastYaw;d=((d+Math.PI)%6.28319+6.28319)%6.28319-Math.PI;this.lastYaw=this.yaw;if(dt>0){this.yawV+=(clamp(d/dt,-12,12)-this.yawV)*Math.min(1,dt*10);this.stepLoose(dt);const n=Math.max(1,Math.round(dt*200));for(let k=0;k<n;k++)this.stepCape(dt/n)}}

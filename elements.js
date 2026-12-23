@@ -52,20 +52,20 @@ const MIXES={
   {n:'Reboot',t:'All your other powers recharge right now.',cd:24,r:[0,900]},
   {n:'Mech Suit',t:'A giant mech builds itself around you. Your moves turn into Laser Eyes, Rocket Stomp, Missiles and Mega Laser.',cd:50,r:[0,520]}]},
  ocean:{name:'Ocean',mix:['water','sand'],sub:'Sea animals',pal:['#ffffff','#c9fff2','#7df0e0','#2fc4c4','#1f8fb0','#1d5f96','#163a6b'],p:[
-  {n:'Fish Slap',t:'Slap them silly with a big wet fish.',cd:3,r:[0,90]},
-  {n:'Jellyfish',t:'Jellyfish float around and sting whoever bumps them.',cd:11,r:[60,480]},
-  {n:'Octopus',t:'Tentacles grow around you and whack anyone close.',cd:12,r:[0,170]},
-  {n:'Whale',t:'A whale jumps over the map and belly-flops on them.',cd:46,r:[0,800]}]},
+  {n:'Deep Sea',t:'The whole map turns into the sea floor. You swim super fast and they get slow.',cd:19,r:[0,900]},
+  {n:'Jellyfish',t:'Twenty jellyfish swim all over the map and sting whoever bumps them.',cd:13,r:[0,900]},
+  {n:'Giant Octopus',t:'It comes up where you look and smashes its tentacles down. Dodge the red lines!',cd:15,r:[0,620]},
+  {n:'Whirlpool',t:'The whole map becomes a whirlpool that drags them to the middle. The middle hurts A LOT.',cd:48,r:[0,900]}]},
  poison:{name:'Poison',mix:['nature','steam'],sub:'Gross and slimy',pal:['#f4ffb8','#d4f24a','#a4d820','#74b01c','#7a3fa8','#57298a','#361a5c'],p:[
   {n:'Slime Hat',t:'Throw slime that sticks to their head and keeps hurting.',cd:5,r:[100,520],air:1},
   {n:'Cobra',t:'A giant cobra rises behind you and bites over your head.',cd:7,r:[60,300]},
   {n:'Stink Cloud',t:'A smelly cloud follows them around. Keep running!',cd:12,r:[60,500]},
   {n:'King Slime',t:'A huge slime with a crown bounces on them.',cd:44,r:[60,700]}]},
  candy:{name:'Candy',mix:['nature','crystal'],sub:'Sweet and silly',pal:['#ffffff','#ffd3ea','#ff8fc7','#ff4fa3','#5fd8f0','#ffe04a','#9a5cf0'],p:[
-  {n:'Gumballs',t:'Super bouncy balls. They get faster every bounce.',cd:4,r:[80,480],air:1},
-  {n:'Gummy Bear',t:'A big gummy bear runs up and hugs them too hard.',cd:10,r:[80,520]},
+  {n:'Gumballs',t:'Five huge gumballs. They get faster every bounce.',cd:6,r:[80,560],air:1},
+  {n:'Gummy Bear',t:'Turn them into a gummy bear. They are slow and can only hop around.',cd:14,r:[0,560]},
   {n:'Sugar Rush',t:'You go SUPER fast and leave sprinkles everywhere.',cd:15,r:[150,900]},
-  {n:'Candy Cane',t:'A giant candy cane hooks them, spins them and throws them.',cd:44,r:[0,650]}]},
+  {n:'Sugar Spoon',t:'A giant spoon slowly buries them in sugar, then pats it down. Hard.',cd:46,r:[0,700]}]},
  magnet:{name:'Magnet',mix:['earth','metal'],sub:'Junkyard boss',pal:['#ffffff','#ffc9c9','#ff6a6a','#e02f3a','#3f6fe8','#2c479f','#46505c'],p:[
   {n:'Scrap Ring',t:'Junk circles you. Press again to shoot it all.',cd:8,r:[60,420]},
   {n:'Junk Ball',t:'Metal flies in from everywhere and squishes them.',cd:9,r:[60,560]},
@@ -73,14 +73,14 @@ const MIXES={
   {n:'Wrecking Ball',t:'A giant wrecking ball swings back and forth.',cd:45,r:[0,600]}]},
  sound:{name:'Sound',mix:['metal','air'],sub:'Turn it up',pal:['#ffffff','#d8fff4','#7df5d8','#2fdcc0','#ff5fa8','#7a4cf0','#3a2a8a'],p:[
   {n:'Music Notes',t:'Notes that dance through the air and follow them.',cd:3.6,r:[120,700],air:1},
-  {n:'Speaker',t:'Drop a big speaker. Every beat shoves them away.',cd:12,r:[40,320]},
-  {n:'Dance!',t:'They HAVE to dance. They can’t help it.',cd:12,r:[0,260]},
+  {n:'Speaker',t:'Drop a huge speaker. Every beat shoves them far away.',cd:12,r:[40,480]},
+  {n:'Megaphone',t:'Hold the button to blast them with sound. Let go to stop.',cd:9,r:[0,470]},
   {n:'Disco Floor',t:'The floor lights up in squares. Get off the bright ones!',cd:44,r:[0,900]}]},
  light:{name:'Light',mix:['lightning','crystal'],sub:'Bright and holy',pal:['#ffffff','#fffdf0','#fff6c8','#ffeb94','#ffdc5c','#f5c23a','#d99c20'],p:[
-  {n:'Laser Line',t:'Draw a line on the floor. Then the line explodes.',cd:5,r:[80,460]},
+  {n:'Laser Line',t:'Draw a long line on the floor. Then the line explodes.',cd:5,r:[80,740]},
   {n:'Flash',t:'So bright they can’t see anything.',cd:12,r:[0,380]},
-  {n:'Halo',t:'If you would get knocked out, the halo saves you once.',cd:30,r:[0,900]},
-  {n:'Sky Laser',t:'A laser from space follows them around.',cd:44,r:[0,900]}]},
+  {n:'Light Dash',t:'Turn into light and shoot forward. Hit them and they are stunned.',cd:7,r:[90,440],air:1},
+  {n:'Sky Beams',t:'A ring of beams falls from the sky, spins and closes in. Slip out between them!',cd:46,r:[0,900]}]},
  shadow:{name:'Shadow',mix:['steam','earth'],sub:'In the dark',pal:['#cdb6ff','#8d6be0','#5a3fa8','#3a2878','#261a52','#171034','#0c081c'],p:[
   {n:'Clones',t:'Three shadow copies of you run in and punch.',cd:6,r:[80,480]},
   {n:'Shadow Link',t:'Your shadows are tied together. When you get hurt, so do they.',cd:14,r:[0,400]},
