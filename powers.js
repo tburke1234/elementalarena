@@ -1,4 +1,4 @@
-// What the 104 mixed-element powers do. One entry per power, in the same order as elements.js.
+// What the 108 mixed-element powers do. One entry per power, in the same order as elements.js.
 //   c = body animation: [seconds, [moments when go / go2 / go3 happen], 'time pose  time pose! …']   (! = snap into it)
 //   go(r,e,o) = the key moment.  st(r,dt,e,o) = every frame after that, until it returns true.  e = who used it, o = the other fighter
 //   buff = something that stays on you: {time, speed, armor, …}.  held = things in the hands during the move, wear = things worn during the buff
@@ -21,10 +21,10 @@ class Act{
   near(R,top=150,x=this.x,z=this.q,low=-70){const o=foe(this.e);return!o.heldBy&&o.inv<=0&&o.hp>0&&fight()&&hyp(o.pos.x-x,o.pos.z-z)<R&&o.pos.y<top&&o.pos.y>low}
   front(range,half,dy=120){const e=this.e,o=foe(e),d=flat(e.pos,o.pos);return!o.heldBy&&o.inv<=0&&fight()&&d<range&&abs(o.pos.y-e.pos.y)<dy&&(d<30||abs(wrap(angTo(e.pos,o.pos)-e.f.yaw))<half)}
   hit(dmg,h={}){const o=foe(this.e);if(h.from)h.a=hyp(o.pos.x-h.from[0],o.pos.z-h.from[1])>6?Math.atan2(o.pos.x-h.from[0],o.pos.z-h.from[1]):this.a;return zap(this.e,this.w,{dmg,k:120,...h})}
-  give(k,s){const o=foe(this.e);if(!own()||!fight()||armored(o)||o.hp<=0||o.blocking&&!this.w.big)return;o.S[k]=Math.max(o.S[k]||0,s);if(k==='fear'||k==='chicken'||k==='bear'){dropRock(o);o.f.act=null;o.buff=null}}
+  give(k,s){const o=foe(this.e);if(!own()||!fight()||armored(o)||o.hp<=0||o.S.parry>0||o.S.pok>0||o.blocking&&!this.w.big)return;o.S[k]=Math.max(o.S[k]||0,s);if(k==='fear'||k==='chicken'||k==='bear'){dropRock(o);o.f.act=null;o.buff=null}}
   put(x,y,z,who=foe(this.e)){if(own()&&!armored(who)){who.pos.set(x,y,z);who.v.set(0,0,0);if(y>4)who.air=true}}
   // take hold of them: until letgo they go wherever carry puts them
-  grab(){const o=foe(this.e);if(isGuest())return'net';if(armored(o)||o.inv>0||o.heldBy||o.hp<=0||!fight()||o.tstop>0)return false;dropRock(o);o.ice=0;o.bubble=o.bubble>0?1e-6:0;o.f.act=null;o.buff=null;o.down=o.stun=0;o.blocking=false;this.got=true;o.S.held=.2;return true}
+  grab(){const o=foe(this.e);if(isGuest())return'net';if(o.S.parry>0){K.parried(o);return false}if(armored(o)||o.inv>0||o.heldBy||o.hp<=0||!fight()||o.tstop>0)return false;dropRock(o);o.ice=0;o.bubble=o.bubble>0?1e-6:0;o.f.act=null;o.buff=null;o.down=o.stun=0;o.blocking=false;this.got=true;o.S.held=.2;return true}
   carry(x,y,z,hide){const o=foe(this.e);if(!this.got||isGuest())return;if(o.inv>0||o.hp<=0||!fight()){this.got=false;return}o.S.held=.12;if(hide)o.S.gone=.12;o.pos.set(x,y,z);o.v.set(0,0,0);o.air=true;o.launched=false}
   letgo(dmg,h={}){const o=foe(this.e);if(isGuest()){return'net'}if(!this.got)return false;this.got=false;o.S.held=0;o.S.gone=0;return this.hit(dmg,h)}
   // move yourself along a path. false once somebody knocks you out of it
@@ -303,5 +303,5 @@ X.crystal=[
    if(r.t>E||r.out&&r.t>r.out+.5){for(const p of r.L)if(p.hp>0)r.w.smash(r,p);if(r.in&&r.near(200,170))r.hit(10,{up:460,k:120});jolt(8);if(r.B)r.B.visible=false;return true}}},
  {c:[1.7,[.4],'0 S  .25 tee  .95 tee  1.12 pray!  1.4 pray  1.7 S'],d:'run',far:110,go(r){r.M=r.mark(125);r.G=[r.m('geode',0,-400,0,1.15),r.m('geode',0,-400,0,1.15)]},
   st(r,dt,e,o){const T=1.2,H=1.05;if(r.t<.85)r.chase(200,dt);const c=clamp((r.t-.95)/(T-.95),0,1),D=290*(1-c*c)+(r.t>T?0:3),up=sm(r.t/.6);r.G.forEach((m,i)=>{const s=i?1:-1,a=r.a+PI/2;m.position.set(r.x+S(a)*s*(D+6),150-(1-up)*460+(r.t>T?rnd(2.5):0),r.q+C(a)*s*(D+6));m.rotation.set(0,a+(i?0:PI),0)});if(r.t<T){r.aim(r.M,r.t/T);jolt(1.5);return}const t=r.t-T;if(!r.in){r.in=1;r.M.visible=false;r.bang(r.x,r.q,140,1.6);if(r.near(135,290))r.grab()}r.carry(r.x,90,r.q,1);lightAt(r.x,150,r.q,t*3);for(let i=0;i<t*6;i++)flame(r.x+rnd(130),30+rand()*250,r.q+rnd(130),rnd(60),rnd(60),rnd(60),8,.3,0,r.pal);if(t>H){r.G.forEach(m=>m.visible=false);r.bang(r.x,r.q,170,2.6);blaze(r.x,150,r.q,130,760,20,r.pal,0);r.letgo(35,{up:960,k:220,a:r.a,spin:true});return true}}}];
-Object.assign(X,morePowers({...K,Act,gnd,rope,trail,along,body,run,fly,back,shotAt,lob,face,outside,HAND,T0,own,WHITE,lookSpot,twin:K.twin,dressTwin:K.dressTwin}));
+Object.assign(X,morePowers({...K,Act,gnd,rope,trail,along,body,run,fly,back,shotAt,lob,face,outside,HAND,T0,own,WHITE,lookSpot,twin:K.twin,dressTwin:K.dressTwin,shaft:K.shaft,camD:K.camD}));
 return{X,Act,clip,Q}};

@@ -1,6 +1,6 @@
 // an old copy of the page (it asks for this file without a ?v= fingerprint): get the new page
 if(typeof document!=='undefined'&&document.currentScript&&!/\?v=/.test(document.currentScript.src)&&!/[?&]r=/.test(location.search))location.replace(location.pathname+'?r='+Date.now()+location.hash);
-// The 26 mixed elements: what makes them, how they look, and what their four powers are called.
+// The 27 mixed elements: what makes them, how they look, and what their four powers are called.
 // Plain data only. What each power does is in powers.js, one piece of code per power, and no two share an idea.
 //   mix = the two elements that make it     pal = seven colours, brightest to darkest
 //   n name, t what it does, cd seconds to recharge, r distances the bot uses it from, air = works while jumping
@@ -56,6 +56,11 @@ const MIXES={
   {n:'Jellyfish',t:'Twenty jellyfish swim all over the map and sting whoever bumps them.',cd:13,r:[0,900]},
   {n:'Giant Octopus',t:'It comes up where you look and smashes its tentacles down. Dodge the red lines!',cd:15,r:[0,620]},
   {n:'Whirlpool',t:'The whole map becomes a whirlpool that drags them to the middle. The middle hurts A LOT.',cd:48,r:[0,900]}]},
+ storm:{name:'Storm',mix:['water','lightning'],sub:'Here comes thunder',pal:['#ffffff','#d2f6ff','#7fdcff','#38a8f5','#5c7196','#3b4a6e','#20283f'],p:[
+  {n:'Thunder Clap',t:'Hold to charge, let go to CLAP. The longer you hold, the bigger the boom.',cd:7,r:[0,520]},
+  {n:'Storm Orb',t:'Throw a ball of lightning. Press again to teleport to it with a boom.',cd:8,r:[120,640],air:1},
+  {n:'Counter',t:'Get ready for one second. If they hit you, it misses, and you strike them back.',cd:9,r:[0,190]},
+  {n:'Storm Eye',t:'A hurricane covers the map! Only the sunny circle is safe for them, and it moves.',cd:48,r:[0,900]}]},
  poison:{name:'Poison',mix:['nature','steam'],sub:'Gross and slimy',pal:['#f4ffb8','#d4f24a','#a4d820','#74b01c','#7a3fa8','#57298a','#361a5c'],p:[
   {n:'Slime Hat',t:'Throw slime that sticks to their head and keeps hurting.',cd:5,r:[100,520],air:1},
   {n:'Cobra',t:'A giant cobra rises behind you and bites over your head.',cd:7,r:[60,300]},
@@ -138,5 +143,5 @@ const MIXES={
   {n:'Glitch',t:'The game breaks and they get thrown all over the place.',cd:46,r:[0,900]}]}
 };
 // elements from the first version that were swapped out: a saved unlock turns into the new one
-const RENAMED={plasma:'robot',storm:'ocean',frostfire:'paper',star:'party',void:'portal',rainbow:'paint'};
+const RENAMED={plasma:'robot',frostfire:'paper',star:'party',void:'portal',rainbow:'paint'};
 if(typeof module!=='undefined')module.exports={MIXES,RENAMED};
